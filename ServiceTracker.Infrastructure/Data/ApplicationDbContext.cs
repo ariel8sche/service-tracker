@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using ServiceTracker.Domain;
+using ServiceTracker.Domain.Entities;
 using ServiceTracker.Infrastructure.Identity;
 
 namespace ServiceTracker.Web.Data

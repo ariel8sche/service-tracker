@@ -1,9 +1,10 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using ServiceTracker.Web.Models;
+using ServiceTracker.Domain.ViewModels;
 
-namespace ServiceTracker.Web.Controllers
+namespace ServiceTracker.Web.Areas.Client.Controllers
 {
+    [Area("Client")]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;

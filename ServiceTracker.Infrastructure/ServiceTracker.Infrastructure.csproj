@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ServiceTracker.Contracts\ServiceTracker.Contracts.csproj" />
     <ProjectReference Include="..\ServiceTracker.Domain\ServiceTracker.Domain.csproj" />
   </ItemGroup>
 

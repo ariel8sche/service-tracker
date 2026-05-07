@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ServiceTracker.Domain\ServiceTracker.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

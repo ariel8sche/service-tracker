@@ -159,7 +159,7 @@ namespace ServiceTracker.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("ServiceTracker.Domain.Invoice", b =>
+            modelBuilder.Entity("ServiceTracker.Domain.Entities.Invoice", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -200,13 +200,16 @@ namespace ServiceTracker.Web.Data.Migrations
                     b.ToTable("Invoices");
                 });
 
-            modelBuilder.Entity("ServiceTracker.Domain.Service", b =>
+            modelBuilder.Entity("ServiceTracker.Domain.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -353,9 +356,9 @@ namespace ServiceTracker.Web.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ServiceTracker.Domain.Invoice", b =>
+            modelBuilder.Entity("ServiceTracker.Domain.Entities.Invoice", b =>
                 {
-                    b.HasOne("ServiceTracker.Domain.Service", "Service")
+                    b.HasOne("ServiceTracker.Domain.Entities.Service", "Service")
                         .WithMany()
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Restrict)

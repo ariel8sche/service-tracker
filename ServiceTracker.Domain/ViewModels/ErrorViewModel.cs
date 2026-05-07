@@ -1,4 +1,4 @@
-namespace ServiceTracker.Web.Models
+namespace ServiceTracker.Domain.ViewModels
 {
     public class ErrorViewModel
     {

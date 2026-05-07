@@ -20,3 +20,230 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/*
+
+    Layout
+
+*/
+
+/* --- NAVBAR MODERNA --- */
+.st-navbar {
+    background-color: #1A4D2E !important; /* Verde principal */
+    border-bottom: 2px solid #DFFF00 !important; /* Línea de acento */
+    padding: 0.8rem 1rem;
+}
+
+.st-nav-brand {
+    color: #DFFF00 !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.st-nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    margin: 0 5px;
+}
+
+.st-nav-link:hover {
+    color: #DFFF00 !important;
+    background-color: rgba(223, 255, 0, 0.1);
+}
+
+/* --- CUERPO DE LA PÁGINA --- */
+.st-main-container {
+    min-height: 85vh;
+    padding-top: 2rem;
+    background-color: #f8f9fa; /* Color de fondo suave para que la tarjeta resalte */
+}
+
+/* --- FOOTER ELEGANTE --- */
+.st-footer {
+    background-color: #153a23 !important; /* Un verde un tono más oscuro que el principal */
+    color: rgba(255, 255, 255, 0.6) !important;
+    border-top: 1px solid rgba(223, 255, 0, 0.2) !important;
+    padding: 1.5rem 0;
+}
+
+.st-footer a {
+    color: #DFFF00 !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.st-footer a:hover {
+    text-decoration: underline;
+}
+
+/*
+
+    Home
+
+*/
+
+/* --- HERO SECTION --- */
+.st-hero {
+    background: linear-gradient(135deg, #1A4D2E 0%, #0d291b 100%);
+    color: white;
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid #DFFF00;
+}
+
+.st-hero-title {
+    font-weight: 800;
+    font-size: 2.8rem;
+    color: #DFFF00;
+}
+
+.st-hero-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+/* --- FEATURE CARDS --- */
+.st-feature-card {
+    background: white;
+    border: none;
+    border-radius: 18px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+    .st-feature-card:hover {
+        transform: translateY(-10px);
+        border-bottom: 3px solid #1A4D2E;
+        box-shadow: 0 10px 25px rgba(26, 77, 46, 0.1);
+    }
+
+.st-icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(26, 77, 46, 0.1);
+    color: #1A4D2E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.st-feature-card:hover .st-icon-box {
+    background-color: #DFFF00;
+    color: #1A4D2E;
+}
+
+.st-feature-title {
+    color: #1A4D2E;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.st-feature-text {
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/*
+
+    Form Create Service
+
+*/
+
+/* Contenedor Principal del Formulario */
+.st-card-container {
+    background-color: #1A4D2E !important;
+    border-radius: 20px !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Título Estilizado */
+.st-form-header {
+    color: #DFFF00;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid rgba(223, 255, 0, 0.2);
+    padding-bottom: 15px;
+}
+
+/* Inputs Modernos (Efecto Glass) */
+.st-input-dark {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 12px 15px !important;
+    transition: all 0.3s ease-in-out;
+}
+
+.st-input-dark:focus {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: #DFFF00 !important;
+    box-shadow: 0 0 12px rgba(223, 255, 0, 0.2) !important;
+    outline: none;
+}
+
+.st-input-dark::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Etiquetas (Labels) */
+.st-label-highlight {
+    color: #DFFF00 !important;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Botón Principal (El "Llamativo") */
+.st-btn-main {
+    background-color: #DFFF00 !important;
+    color: #1A4D2E !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s transform ease;
+}
+
+.st-btn-main:hover {
+    background-color: #e6ff2e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(223, 255, 0, 0.3);
+}
+
+/* Botón Secundario / Volver */
+.st-btn-back {
+    color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+}
+
+.st-btn-back:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: #ffffff !important;
+}
+
+/* Validación */
+.st-validation-error {
+    font-size: 0.8rem;
+    color: #ff8585 !important;
+    font-weight: 500;
+}

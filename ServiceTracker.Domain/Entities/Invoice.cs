@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ServiceTracker.Domain
+namespace ServiceTracker.Domain.Entities
 {
     public class Invoice
     {
