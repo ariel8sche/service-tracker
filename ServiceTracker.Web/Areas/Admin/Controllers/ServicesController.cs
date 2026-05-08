@@ -79,7 +79,7 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
 
                     // Guardar ruta en la propiedad string Image
                     dto.Image = @"/uploads/services/" + nombreArchivo + extension;
-
+                    Console.WriteLine(dto.Image);
                     // Crear service
                     await _serviceService.CreateAsync(dto);
 
@@ -100,18 +100,23 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var service = await _serviceService.GetByIdAsync(id);
-
-            if (service == null)
-                return NotFound();
-
-            var dto = new UpdateServiceDto
+            try
             {
-                Id = service.Id,
-                Name = service.Name
-            };
+                var service = await _serviceService.GetByIdAsync(id);
 
-            return View(dto);
+                var dto = new UpdateServiceDto
+                {
+                    Id = service.Id,
+                    Name = service.Name,
+                    Image = service.Image
+                };
+
+                return View(dto);
+            }
+            catch (Exception)
+            {
+                return NotFound();
+            }
         }
 
         // =========================
@@ -126,6 +131,44 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
 
             try
             {
+                string rutaPrincipal = _hostingEnvironment.WebRootPath;
+
+                var archivos = HttpContext.Request.Form.Files;
+
+                var serviceDesdeDb = await _serviceService.GetByIdAsync(dto.Id);
+                
+                // =========================
+                // NUEVA IMAGEN
+                // =========================
+                if (archivos.Count > 0)
+                {
+                    string nombreArchivo = Guid.NewGuid().ToString();
+
+                    var subidas = Path.Combine(rutaPrincipal, @"uploads\services");
+
+                    Directory.CreateDirectory(subidas);
+
+                    var extension = Path.GetExtension(archivos[0].FileName);
+
+                    var rutaImagen = Path.Combine(rutaPrincipal, serviceDesdeDb.Image.TrimStart('/', '\\'));
+                    Console.WriteLine(rutaImagen);
+                    Console.WriteLine(System.IO.File.Exists(rutaImagen));
+                    if (System.IO.File.Exists(rutaImagen))
+                    {
+                        System.IO.File.Delete(rutaImagen);
+                    }
+
+                    using (var fileStreams = new FileStream(
+                        Path.Combine(subidas, nombreArchivo + extension),
+                        FileMode.Create))
+                    {
+                        archivos[0].CopyTo(fileStreams);
+                    }
+
+                    // Guardar nuevo path
+                    dto.Image = @"/uploads/services/" + nombreArchivo + extension;
+                }
+
                 await _serviceService.UpdateAsync(dto);
 
                 return RedirectToAction(nameof(Index));

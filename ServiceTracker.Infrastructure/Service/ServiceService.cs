@@ -29,7 +29,8 @@ namespace ServiceTracker.Infrastructure.Service
 
             var service = new Domain.Entities.Service
             {
-                Name = dto.Name
+                Name = dto.Name,
+                Image = dto.Image
             };
 
             _context.Services.Add(service);
@@ -60,12 +61,13 @@ namespace ServiceTracker.Infrastructure.Service
                 .ToListAsync();
         }
 
-        public async Task<ServiceDto?> GetByIdAsync(int id)
+        public async Task<ServiceDto> GetByIdAsync(int id)
         {
-            var service = await _context.Services.FindAsync(id);
+            var service = await _context.Services
+                .FirstOrDefaultAsync(s => s.Id == id);
 
             if (service == null)
-                return null;
+                throw new Exception("Servicio no encontrado.");
 
             return MapToDto(service);
         }
@@ -85,6 +87,11 @@ namespace ServiceTracker.Infrastructure.Service
 
             service.Name = dto.Name;
 
+            if (!string.IsNullOrEmpty(dto.Image))
+            {
+                service.Image = dto.Image;
+            }
+
             await _context.SaveChangesAsync();
         }
 
@@ -96,7 +103,8 @@ namespace ServiceTracker.Infrastructure.Service
             return new ServiceDto
             {
                 Id = service.Id,
-                Name = service.Name
+                Name = service.Name,
+                Image = service.Image
             };
         }
 
