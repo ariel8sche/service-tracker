@@ -62,6 +62,9 @@ namespace ServiceTracker.Web.Data
 
                 entity.HasIndex(s => s.Name)
                       .IsUnique();
+
+                entity.Property(s => s.IsActive)
+                      .HasDefaultValue(true);
             });
         }
 

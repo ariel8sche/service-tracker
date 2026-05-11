@@ -57,8 +57,9 @@ namespace ServiceTracker.Infrastructure.Service
                     {
                         Id = s.Id,
                         Name = s.Name,
-                        Image = s.Image
-                    })
+                        Image = s.Image,
+                        IsActive = s.IsActive
+                })
                 .ToListAsync();
         }
 
@@ -105,9 +106,39 @@ namespace ServiceTracker.Infrastructure.Service
             {
                 Id = service.Id,
                 Name = service.Name,
-                Image = service.Image
+                Image = service.Image,
+                IsActive = service.IsActive
             };
         }
 
+
+        // =========================
+        // SOFT DELETE (ACTIVATE/DEACTIVATE)
+        // =========================
+        public async Task ActivateAsync(int id)
+        {
+            var service = await _context.Services
+               .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (service == null)
+                throw new Exception("Servicio no encontrado.");
+
+            service.IsActive = true;
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeactivateAsync(int id)
+        {
+            var service = await _context.Services
+                .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (service == null)
+                throw new Exception("Servicio no encontrado.");
+
+            service.IsActive = false;
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

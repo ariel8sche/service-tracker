@@ -211,5 +211,22 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
             return Json(new { data = await _serviceService.GetAllAsync() });
         }
         #endregion
-    }
+
+        [HttpPost]
+        public async Task<IActionResult> Activate(int id)
+        {
+            await _serviceService.ActivateAsync(id);
+
+            return Json(new { success = true });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Deactivate(int id)
+        {
+            await _serviceService.DeactivateAsync(id);
+
+            return Json(new { success = true });
+        }
+
+    }   
 }

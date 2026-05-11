@@ -20,5 +20,7 @@ namespace ServiceTracker.Domain.Entities
         [DataType(DataType.ImageUrl)]
         [Display(Name = "Image")]
         public string? Image { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }

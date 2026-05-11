@@ -15,5 +15,7 @@ namespace ServiceTracker.Contracts.Interfaces
         Task<IEnumerable<ServiceDto>> GetAllAsync();
         Task UpdateAsync(UpdateServiceDto dto);
         Task DeleteAsync(int id);
+        Task ActivateAsync(int id);
+        Task DeactivateAsync(int id);
     }
 }
