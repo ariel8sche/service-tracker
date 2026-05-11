@@ -22,12 +22,12 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
         // =========================
         // INDEX
         // =========================
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public IActionResult Index()
         {
-            var services = await _serviceService.GetAllAsync();
-
-            return View(services);
+            return View();
         }
+
 
         // =========================
         // CREATE - GET
@@ -201,5 +201,15 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
         }
+
+        // =========================
+        // GETALL
+        // =========================
+        #region Llamadas a la API
+        public async Task<IActionResult> GetAll()
+        {
+            return Json(new { data = await _serviceService.GetAllAsync() });
+        }
+        #endregion
     }
 }

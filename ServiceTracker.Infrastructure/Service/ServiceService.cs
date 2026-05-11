@@ -56,7 +56,8 @@ namespace ServiceTracker.Infrastructure.Service
                 .Select(s => new ServiceDto
                     {
                         Id = s.Id,
-                        Name = s.Name
+                        Name = s.Name,
+                        Image = s.Image
                     })
                 .ToListAsync();
         }

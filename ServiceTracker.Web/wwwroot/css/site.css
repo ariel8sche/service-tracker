@@ -23,6 +23,20 @@ body {
 
 /*
 
+    General
+
+*/
+
+.color-text-deep-forest-green {
+    color: #1A4D2E;
+}
+
+.color-text-chartreuse-yellow {
+    color: #DFFF00 !important;
+}
+
+/*
+
     Layout
 
 */
@@ -174,12 +188,19 @@ body {
 }
 
 /* Título Estilizado */
-.st-form-header {
-    color: #DFFF00;
+.st-form-header-green {
     font-weight: 800;
+    color: #1A4D2E;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    border-bottom: 2px solid rgba(223, 255, 0, 0.2);
+    padding-bottom: 15px;
+}
+
+.st-form-header-yellow {
+    font-weight: 800;
+    color: #DFFF00;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
     padding-bottom: 15px;
 }
 

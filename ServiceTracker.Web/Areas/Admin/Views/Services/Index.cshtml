@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Services";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="st-form-header-green m-0">
+            Services
+        </h2>
+
+        <a asp-action="Create"
+           class="btn st-btn-main">
+
+            <i class="bi bi-plus-circle-fill"></i>
+            Create Service
+
+        </a>
+
+    </div>
+
+    <br />
+    <br />
+
+    <table id="tblServices" class="table table-striped table-bordered table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tr>
+            <td></td>
+        </tr>
+    </table>
+
+</div>
+
+@section Scripts
+{
+    <script src="~/js/service.js"></script>
+}
