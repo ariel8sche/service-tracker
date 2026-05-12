@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Infrastructure.Identity;
-using ServiceTracker.Infrastructure.Service;
+using ServiceTracker.Infrastructure.Services;
 using ServiceTracker.Web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +19,7 @@ options.SignIn.RequireConfirmedAccount = false)
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IServiceService, ServiceService>();
+builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 
 var app = builder.Build();
 

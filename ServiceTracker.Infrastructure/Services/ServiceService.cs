@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ServiceTracker.Infrastructure.Service
+namespace ServiceTracker.Infrastructure.Services
 {
     public class ServiceService : IServiceService
     {

@@ -1,0 +1,18 @@
+﻿using ServiceTracker.Contracts.DTOs.Invoices;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ServiceTracker.Contracts.Interfaces
+{
+    public interface IInvoiceService
+    {
+        Task<InvoiceDto> CreateAsync(CreateInvoiceDto dto, string userId);
+        Task<InvoiceDto> GetByIdAsync(int id, string userId);
+        Task<IEnumerable<InvoiceDto>> GetAllAsync(string userId);
+        Task UpdateAsync(UpdateInvoiceDto dto, string userId);
+        Task DeleteAsync(int id, string userId);
+    }
+}
