@@ -30,14 +30,14 @@ namespace ServiceTracker.Domain.Entities
         [Display(Name = "Invoice Date")]
         public DateTime Date { get; set; }
 
-        [Required]
         [Display(Name = "Is Paid")]
         public bool IsPaid { get; set; }
+
         [Display(Name = "Payment Proof File Path")]
         public string? PaymentProofPath { get; set; }
 
         [Required]
         [Display(Name = "Original Invoice File Path")]
-        public string? OriginalFilePath { get; set; }
+        public string OriginalFilePath { get; set; } = null!;
     }
 }
