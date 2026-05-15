@@ -1,4 +1,5 @@
 ﻿using ServiceTracker.Contracts.DTOs.Invoices;
+using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,5 +15,7 @@ namespace ServiceTracker.Contracts.Interfaces
         Task<IEnumerable<InvoiceDto>> GetAllAsync(string userId);
         Task UpdateAsync(UpdateInvoiceDto dto, string userId);
         Task DeleteAsync(int id, string userId);
+        Task<IEnumerable<InvoiceDto>> GetByServiceAsync(int serviceId, string userId);
+        Task<IEnumerable<InvoiceServiceCardDto>> GetUserServicesAsync(string userId);
     }
 }

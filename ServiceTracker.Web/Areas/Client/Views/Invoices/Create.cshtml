@@ -1,0 +1,199 @@
+﻿@model ServiceTracker.Web.Areas.Client.ViewModels.CreateInvoiceVM
+
+@{
+    ViewData["Title"] = "Create Invoice";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4">
+
+                    <!-- Header -->
+                    <div class="mb-4 text-center">
+                        <h2 class="st-form-header color-text-deep-forest-green">
+                            Create Invoice
+                        </h2>
+                    </div>
+
+                    <form asp-action="Create"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Service -->
+                        <div class="mb-3">
+
+                            <label asp-for="Invoice.ServiceId"
+                                   class="form-label">
+                                Service
+                            </label>
+
+                            <select asp-for="Invoice.ServiceId"
+                                    asp-items="Model.Services"
+                                    class="form-select">
+
+                                <option disabled selected>
+                                    Select a service
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="Invoice.ServiceId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="mb-3">
+
+                            <label asp-for="Invoice.Amount"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Invoice.Amount"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Invoice.Amount"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-3">
+
+                            <label asp-for="Invoice.Date"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Invoice.Date"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Invoice.Date"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Original Invoice -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Original Invoice PDF
+                            </label>
+
+                            <input type="file"
+                                   name="OriginalInvoiceFile"
+                                   class="form-control"
+                                   accept=".pdf" />
+
+                        </div>
+
+                        <!-- Is Paid -->
+
+                        <div class="checkbox-wrapper-14 mb-4">
+
+                            <input asp-for="Invoice.IsPaid"
+                                   type="checkbox"
+                                   class="switch"
+                                   id="isPaidCheckbox" />
+
+                            <label asp-for="Invoice.IsPaid">
+                                
+                            </label>
+
+                        </div>
+
+
+                        <!-- Payment Proof -->
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Payment Proof PDF
+                            </label>
+
+                            <input type="file"
+                                   name="PaymentProofFile"
+                                   id="paymentProofInput"
+                                   class="form-control"
+                                   accept=".pdf" />
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+
+                                Back
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn st-btn-main">
+
+                                Create Invoice
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        function togglePaymentProof() {
+
+            const isPaid =
+                document.getElementById("isPaidCheckbox");
+
+            const paymentProof =
+                document.getElementById("paymentProofInput");
+
+            paymentProof.disabled = !isPaid.checked;
+
+            if (!isPaid.checked) {
+                paymentProof.value = "";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            togglePaymentProof();
+
+            document
+                .getElementById("isPaidCheckbox")
+                .addEventListener("change", togglePaymentProof);
+        });
+
+    </script>
+}
+
+
+

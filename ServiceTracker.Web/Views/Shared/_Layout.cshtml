@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm st-navbar box-shadow mb-3">
             <div class="container-fluid">
@@ -37,6 +37,9 @@
                         <li class="nav-item">
                             <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Services" asp-action="Index">Services</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link st-nav-link" asp-area="Client" asp-controller="Invoices" asp-action="Index">Invoices</a>
+                        </li>
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
@@ -45,11 +48,13 @@
     </header>
 
     <!-- Cambios en el Main -->
-    <div class="container st-main-container">
-        <main role="main" class="pb-3">
+    <main role="main" class="flex-grow-1 pb-3">
+
+        <div class="container st-main-container py-4 pb-5">
             @RenderBody()
-        </main>
-    </div>
+        </div>
+
+    </main>
 
     <!-- Cambios en el Footer -->
     <footer class="footer st-footer">

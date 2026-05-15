@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Contracts.DTOs.Invoices;
+using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
 using ServiceTracker.Contracts.DTOs.Services;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Entities;
@@ -21,6 +22,9 @@ namespace ServiceTracker.Infrastructure.Services
             _context = context;
         }
 
+        // ========================
+        // CREATE
+        // ========================
         public async Task<InvoiceDto> CreateAsync(CreateInvoiceDto dto, string userId)
         {
             // =========================
@@ -71,6 +75,9 @@ namespace ServiceTracker.Infrastructure.Services
             return MapToDto(createdInvoice);
         }
 
+        // ========================
+        // DELETE
+        // ========================
         public async Task DeleteAsync(int id, string userId)
         {
             var invoice = await _context.Invoices
@@ -85,6 +92,9 @@ namespace ServiceTracker.Infrastructure.Services
             await _context.SaveChangesAsync();
         }
 
+        // ========================
+        // GET ALL
+        // ========================
         public async Task<IEnumerable<InvoiceDto>> GetAllAsync(string userId)
         {
             return await _context.Invoices
@@ -104,6 +114,9 @@ namespace ServiceTracker.Infrastructure.Services
                 .ToListAsync();
         }
 
+        // ========================
+        // GET BY ID
+        // ========================
         public async Task<InvoiceDto> GetByIdAsync(
             int id,
             string userId)
@@ -131,6 +144,9 @@ namespace ServiceTracker.Infrastructure.Services
             return invoice;
         }
 
+        // ========================
+        // UPDATE
+        // ========================
         public async Task UpdateAsync(UpdateInvoiceDto dto, string userId)
         {
 
@@ -139,8 +155,8 @@ namespace ServiceTracker.Infrastructure.Services
             // =========================
 
             var invoice = await _context.Invoices
-                .FirstOrDefaultAsync(s => 
-                    s.Id == dto.Id && 
+                .FirstOrDefaultAsync(s =>
+                    s.Id == dto.Id &&
                     s.UserId == userId);
 
             if (invoice == null)
@@ -201,6 +217,55 @@ namespace ServiceTracker.Infrastructure.Services
                 OriginalFilePath = invoice.OriginalFilePath
 
             };
+        }
+
+        // =========================
+        // GET BY SERVICE
+        // =========================
+        public async Task<IEnumerable<InvoiceDto>> GetByServiceAsync(int serviceId, string userId)
+        {
+            return await _context.Invoices
+                .Where(i => 
+                    i.UserId == userId &&
+                    i.ServiceId == serviceId)
+                .OrderByDescending(i => i.Date)
+                .Select(s => new InvoiceDto
+                    {
+                        Id = s.Id,
+                        ServiceId = s.ServiceId,
+                        ServiceName = s.Service.Name,
+                        Amount = s.Amount,
+                        Date = s.Date,
+                        IsPaid = s.IsPaid,
+                        PaymentProofPath = s.PaymentProofPath,
+                        OriginalFilePath = s.OriginalFilePath
+
+                    })
+                .ToListAsync();
+        }
+
+        // =========================
+        // GET USER SERVICES
+        // =========================
+        public async Task<IEnumerable<InvoiceServiceCardDto>> GetUserServicesAsync(string userId)
+        {
+            return await _context.Invoices
+                .Where(i => i.UserId == userId)
+                .GroupBy(i => new
+                {
+                    i.ServiceId,
+                    i.Service.Name,
+                    i.Service.Image
+                })
+                .Select(g => new InvoiceServiceCardDto
+                {
+                    ServiceId = g.Key.ServiceId,
+                    ServiceName = g.Key.Name,
+                    ServiceImage = g.Key.Image,
+                    InvoiceCount = g.Count(),
+                    TotalSpent = g.Sum(i => i.Amount)
+                })
+                .ToListAsync();
         }
     }
 }
