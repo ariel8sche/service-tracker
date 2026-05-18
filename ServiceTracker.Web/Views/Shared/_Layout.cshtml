@@ -16,8 +16,8 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm st-navbar box-shadow mb-3">
-            <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-toggleable-sm st-navbar box-shadow mb-3">
+            <div class="container">
                 <a class="navbar-brand st-nav-brand" asp-area="" asp-controller="Home" asp-action="Index">
                     <i class="bi bi-receipt me-2"></i>ServiceTracker
                 </a>
@@ -40,6 +40,9 @@
                         <li class="nav-item">
                             <a class="nav-link st-nav-link" asp-area="Client" asp-controller="Invoices" asp-action="Index">Invoices</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a>
+                        </li>
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
@@ -57,11 +60,39 @@
     </main>
 
     <!-- Cambios en el Footer -->
-    <footer class="footer st-footer">
-        <div class="container text-center">
-            <span>&copy; 2026 - <span class="text-white">ServiceTracker.Web</span> - </span>
-            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+    <footer class="footer st-footer py-3 mt-3">
+
+        <div class="container">
+
+            <div class="row text-center">
+
+                <div class="col-12">
+
+                    <span>
+                        &copy; 2026 -
+                        <span class="text-white">
+                            ServiceTracker.Web
+                        </span>
+                    </span>
+
+                </div>
+
+                <div class="col-12 mt-2">
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+
+                        Privacy Policy
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
+
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

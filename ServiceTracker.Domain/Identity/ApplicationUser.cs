@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ServiceTracker.Infrastructure.Identity
+namespace ServiceTracker.Domain.Identity
 {
     public class ApplicationUser: IdentityUser
     {
