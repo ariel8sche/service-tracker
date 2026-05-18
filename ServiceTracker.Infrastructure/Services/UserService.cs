@@ -22,9 +22,9 @@ namespace ServiceTracker.Infrastructure.Services
             _userManager = userManager;
             _context = context;
         }
-        public async Task<IEnumerable<ApplicationUser>> GetAllAsync()
+        public async Task<IEnumerable<ApplicationUser>> GetAllAsync(string actualUserId)
         {
-            return await _context.Users.ToListAsync();
+            return await _context.Users.Where(u => u.Id != actualUserId).ToListAsync();
         }
 
         public async Task<ApplicationUser?> GetByIdAsync(string userId)
@@ -32,18 +32,18 @@ namespace ServiceTracker.Infrastructure.Services
             return await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
         }
 
-        public async void ActivateAsync(string userId)
+        public async Task ActivateAsync(string userId)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
 
             if (user != null)
             {
-                user.LockoutEnd = null;
+                user.LockoutEnd = DateTime.Now;
                 await _context.SaveChangesAsync();
             }
         }
 
-        public async void DeactivateAsync(string userId)
+        public async Task DeactivateAsync(string userId)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
 

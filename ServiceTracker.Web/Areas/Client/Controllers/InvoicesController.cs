@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using ServiceTracker.Contracts.DTOs.Invoices;
@@ -11,6 +12,7 @@ using System.Security.Claims;
 namespace ServiceTracker.Web.Areas.Client.Controllers
 {
     [Area("Client")]
+    [Authorize]
     public class InvoicesController : Controller
     {
         private readonly IInvoiceService _invoiceService;

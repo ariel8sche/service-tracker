@@ -35,16 +35,44 @@
                     <tr>
                         <th>Id</th>
                         <th>Name</th>
-                        <th>Image</th>
-                        <th>Is Active</th>
+                        <th>Email</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td></td>
-                    </tr>
+                    @foreach(var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>
+                                @if (item.LockoutEnd != null && item.LockoutEnd > DateTime.Now)
+                                {
+                                    <a class="btn btn-success text-white"
+                                       asp-action="Activate"
+                                       asp-route-id="@item.Id">
+
+                                        <i class="bi bi-unlock-fill"></i>
+                                        Unlock User
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-danger text-white"
+                                       asp-action="Deactivate"
+                                       asp-route-id="@item.Id">
+
+                                        <i class="bi bi-lock-fill"></i>
+                                        Lock User
+
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
                 </tbody>
 
             </table>
@@ -53,8 +81,3 @@
     }
 
 </div>
-
-@section Scripts
-{
-    <script src="~/js/service.js"></script>
-}

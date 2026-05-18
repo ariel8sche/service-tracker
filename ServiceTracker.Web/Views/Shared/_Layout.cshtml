@@ -35,14 +35,17 @@
                             <a class="nav-link st-nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Services" asp-action="Index">Services</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link st-nav-link" asp-area="Client" asp-controller="Invoices" asp-action="Index">Invoices</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a>
-                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Services" asp-action="Index">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link st-nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index">Users</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
@@ -71,7 +74,7 @@
                     <span>
                         &copy; 2026 -
                         <span class="text-white">
-                            ServiceTracker.Web
+                            ServiceTracker
                         </span>
                     </span>
 

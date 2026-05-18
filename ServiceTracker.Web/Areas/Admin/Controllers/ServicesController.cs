@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using ServiceTracker.Contracts.DTOs.Services;
 using ServiceTracker.Contracts.Interfaces;
+using ServiceTracker.Domain.Constants;
 using System;
 
 namespace ServiceTracker.Web.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = Roles.Admin)]
     public class ServicesController : Controller
     {
         private readonly IServiceService _serviceService;

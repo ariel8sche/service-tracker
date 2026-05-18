@@ -11,8 +11,8 @@ namespace ServiceTracker.Contracts.Interfaces
     public interface IUserService
     {
         Task<ApplicationUser?> GetByIdAsync(string id);
-        Task<IEnumerable<ApplicationUser>> GetAllAsync();
-        void ActivateAsync(string id);
-        void DeactivateAsync(string id);
+        Task<IEnumerable<ApplicationUser>> GetAllAsync(string actualUserId);
+        Task ActivateAsync(string id);
+        Task DeactivateAsync(string id);
     }
 }
