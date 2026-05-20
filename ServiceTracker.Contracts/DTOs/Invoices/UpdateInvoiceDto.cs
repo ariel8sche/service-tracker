@@ -24,7 +24,7 @@ namespace ServiceTracker.Contracts.DTOs.Invoices
 
         public string? PaymentProofPath { get; set; }
 
-        public string OriginalFilePath { get; set; } = null!;
+        public string? OriginalFilePath { get; set; }
 
     }
 }

@@ -24,4 +24,8 @@
     <ProjectReference Include="..\ServiceTracker.Infrastructure\ServiceTracker.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\payment-proofs\" />
+  </ItemGroup>
+
 </Project>
