@@ -1,5 +1,6 @@
 ﻿using ServiceTracker.Contracts.DTOs.Invoices;
 using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
+using ServiceTracker.Contracts.DTOs.MonthlyExpenses;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,5 +18,6 @@ namespace ServiceTracker.Contracts.Interfaces
         Task DeleteAsync(int id, string userId);
         Task<IEnumerable<InvoiceDto>> GetByServiceAsync(int serviceId, string userId);
         Task<IEnumerable<InvoiceServiceCardDto>> GetUserServicesAsync(string userId);
+        Task<IEnumerable<MonthlyExpensesDto>> GetServiceMonthlyExpensesAsync(string userId, int serviceId);
     }
 }

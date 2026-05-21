@@ -62,6 +62,8 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
                 Invoices = invoices
             };
 
+            await LoadServicesExpensesAsync(serviceInvoices);
+
             return View(serviceInvoices);
         }
 
@@ -492,6 +494,15 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
                     Value = s.Id.ToString(),
                     Text = s.Name
                 });
+        }
+
+        private async Task LoadServicesExpensesAsync(ServiceInvoicesVM vm)
+        {
+            var userId = User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
+
+            vm.ServiceExpenses = await _invoiceService
+                .GetServiceMonthlyExpensesAsync(userId, vm.Service.Id);
         }
     }
 }

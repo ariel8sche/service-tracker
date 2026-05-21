@@ -409,3 +409,144 @@ body {
 .checkbox-wrapper-14 *:after {
     box-sizing: inherit;
 }
+
+/* =========================================
+   DATATABLE MODERN STYLE
+========================================= */
+
+/* GENERAL */
+.dataTables_wrapper {
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+/* TABLE */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: white;
+}
+
+    /* HEADER */
+    table.dataTable thead {
+        background: linear-gradient( 135deg, #198754, #157347 );
+        color: white;
+    }
+
+        table.dataTable thead th {
+            border-bottom: none !important;
+            padding: 16px !important;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+    /* BODY */
+    table.dataTable tbody td {
+        padding: 14px !important;
+        vertical-align: middle;
+        border-color: #f1f3f5;
+    }
+
+    /* ROW HOVER */
+    table.dataTable tbody tr {
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+        table.dataTable tbody tr:hover {
+            background-color: rgba(25, 135, 84, 0.07);
+            transform: scale(1.002);
+        }
+
+/* SEARCH + ENTRIES */
+.dataTables_length,
+.dataTables_filter {
+    margin-bottom: 1rem;
+}
+
+    /* SEARCH LABEL */
+    .dataTables_filter label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    /* SEARCH INPUT */
+    .dataTables_filter input {
+        border-radius: 12px !important;
+        border: 1px solid #ced4da !important;
+        padding: 8px 14px !important;
+        margin-left: 8px !important;
+        transition: all 0.2s ease;
+        background-color: white;
+    }
+
+        /* SEARCH INPUT FOCUS */
+        .dataTables_filter input:focus {
+            border-color: #198754 !important;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2) !important;
+            outline: none !important;
+        }
+
+    /* ENTRIES SELECT */
+    .dataTables_length select {
+        border-radius: 10px !important;
+        border: 1px solid #ced4da !important;
+        padding: 4px 10px !important;
+        margin: 0 6px;
+        transition: 0.2s ease;
+    }
+
+/* PAGINATION */
+.dataTables_wrapper
+.dataTables_paginate {
+    margin-top: 1rem;
+}
+
+    /* PAGINATION BUTTONS */
+    .dataTables_wrapper
+    .dataTables_paginate
+    .paginate_button {
+        border-radius: 10px !important;
+        margin: 0 4px;
+        border: none !important;
+        transition: all 0.2s ease;
+        padding: 6px 14px !important;
+    }
+
+        /* PAGINATION HOVER */
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button:hover {
+            background: #157347 !important;
+            color: white !important;
+        }
+
+        /* ACTIVE PAGE */
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button.current {
+            background: #198754 !important;
+            color: white !important;
+            font-weight: 600;
+        }
+
+/* INFO TEXT */
+.dataTables_info {
+    margin-top: 1rem;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* EMPTY TABLE */
+.dataTables_empty {
+    padding: 30px !important;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* RESPONSIVE CHILD ROW */
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
+    background-color: #198754 !important;
+    border-radius: 50%;
+}

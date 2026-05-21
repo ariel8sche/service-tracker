@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Contracts.DTOs.Invoices;
 using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
+using ServiceTracker.Contracts.DTOs.MonthlyExpenses;
 using ServiceTracker.Contracts.DTOs.Services;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Entities;
@@ -225,22 +226,22 @@ namespace ServiceTracker.Infrastructure.Services
         public async Task<IEnumerable<InvoiceDto>> GetByServiceAsync(int serviceId, string userId)
         {
             return await _context.Invoices
-                .Where(i => 
+                .Where(i =>
                     i.UserId == userId &&
                     i.ServiceId == serviceId)
                 .OrderByDescending(i => i.Date)
                 .Select(s => new InvoiceDto
-                    {
-                        Id = s.Id,
-                        ServiceId = s.ServiceId,
-                        ServiceName = s.Service.Name,
-                        Amount = s.Amount,
-                        Date = s.Date,
-                        IsPaid = s.IsPaid,
-                        PaymentProofPath = s.PaymentProofPath,
-                        OriginalFilePath = s.OriginalFilePath
+                {
+                    Id = s.Id,
+                    ServiceId = s.ServiceId,
+                    ServiceName = s.Service.Name,
+                    Amount = s.Amount,
+                    Date = s.Date,
+                    IsPaid = s.IsPaid,
+                    PaymentProofPath = s.PaymentProofPath,
+                    OriginalFilePath = s.OriginalFilePath
 
-                    })
+                })
                 .ToListAsync();
         }
 
@@ -264,6 +265,22 @@ namespace ServiceTracker.Infrastructure.Services
                     ServiceImage = g.Key.Image,
                     InvoiceCount = g.Count(),
                     TotalSpent = g.Sum(i => i.Amount)
+                })
+                .ToListAsync();
+        }
+
+        // =========================
+        // GET EXPENSES BY SERVICE
+        // =========================
+        public async Task<IEnumerable<MonthlyExpensesDto>> GetServiceMonthlyExpensesAsync(string userId, int serviceId)
+        {
+            return await _context.Invoices
+                .Where(i => i.UserId == userId && i.ServiceId == serviceId)
+                .OrderBy(i => i.Date)
+                .Select(g => new MonthlyExpensesDto
+                {
+                    Month = g.Date.ToString("MMM yy"),
+                    TotalAmount = g.Amount
                 })
                 .ToListAsync();
         }
