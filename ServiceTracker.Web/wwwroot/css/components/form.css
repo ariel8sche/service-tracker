@@ -1,0 +1,108 @@
+﻿/* =========================================
+                FORM HEADERS
+========================================= */
+
+.st-form-title {
+    margin-bottom: 0.5rem;
+    color: #111844;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.st-form-subtitle {
+    margin-bottom: 2rem;
+    color: #7288AE;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+                FORM LABELS
+========================================= */
+
+.st-form-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: #111844;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+
+/* =========================================
+                FORM INPUTS
+========================================= */
+
+.st-form-input {
+    padding: 0.85rem 1rem;
+    color: #111844;
+    background-color: #F8FAFC;
+    border: 1.5px solid rgba(114, 136, 174, 0.2);
+    border-radius: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+    /* Placeholder */
+
+    .st-form-input::placeholder {
+        color: #9AA6C1;
+    }
+
+    /* Focus */
+
+    .st-form-input:focus {
+        outline: none;
+        transform: translateY(-1px);
+        background-color: #ffffff;
+        border-color: #4B5694;
+        box-shadow: 0 0 0 4px rgba(75, 86, 148, 0.12);
+    }
+
+
+/* =========================================
+            VALIDATION ERRORS
+========================================= */
+
+.st-validation-error {
+    margin-top: 0.3rem;
+    color: #dc3545;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+
+/* =========================================
+                FILE INPUT
+========================================= */
+
+.st-file-upload {
+    padding: 1rem;
+    background-color: #F8FAFC;
+    border: 2px dashed rgba(114, 136, 174, 0.35);
+    border-radius: 16px;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+    .st-file-upload:hover {
+        background-color: rgba(114, 136, 174, 0.05);
+        border-color: #4B5694;
+    }
+
+
+/* =========================================
+                CHECKBOX
+========================================= */
+
+.st-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #4B5694;
+}
+
+.st-checkbox-label {
+    margin-left: 0.5rem;
+    color: #111844;
+    font-weight: 600;
+}

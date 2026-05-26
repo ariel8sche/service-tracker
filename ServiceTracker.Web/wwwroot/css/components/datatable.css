@@ -1,0 +1,198 @@
+﻿/* =========================================
+            DATATABLE MODERN UI
+========================================= */
+
+/* WRAPPER */
+
+.dataTables_wrapper {
+    color: #111844;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+                    TABLE
+========================================= */
+
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    background-color: #ffffff;
+    border: 1px solid rgba(114, 136, 174, 0.12);
+    box-shadow: 0 10px 30px rgba(17, 24, 68, 0.06);
+}
+
+    /* =========================================
+                    HEADER
+========================================= */
+
+    table.dataTable thead {
+        background: linear-gradient( 135deg, #111844 0%, #4B5694 100% );
+        color: white;
+    }
+
+        table.dataTable thead th {
+            border-bottom: none !important;
+            padding: 18px 16px !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.3px;
+        }
+
+    /* =========================================
+                    BODY
+========================================= */
+
+    table.dataTable tbody td {
+        padding: 16px !important;
+        vertical-align: middle;
+        border-color: rgba(114, 136, 174, 0.08);
+        color: #111844;
+    }
+
+    /* =========================================
+                ROW EFFECTS
+========================================= */
+
+    table.dataTable tbody tr {
+        transition: background-color 0.22s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+        table.dataTable tbody tr:hover {
+            background-color: rgba(114, 136, 174, 0.08);
+            transform: scale(1.002);
+        }
+
+/* =========================================
+            SEARCH + ENTRIES
+========================================= */
+
+.dataTables_length,
+.dataTables_filter {
+    margin-bottom: 1.5rem;
+}
+
+    /* LABELS */
+
+    .dataTables_filter label,
+    .dataTables_length label {
+        font-weight: 600;
+        color: #111844;
+    }
+
+    /* =========================================
+                SEARCH INPUT
+========================================= */
+
+    .dataTables_filter input {
+        border-radius: 14px !important;
+        border: 1px solid rgba(114, 136, 174, 0.25) !important;
+        padding: 0.55rem 0.9rem !important;
+        margin-left: 10px !important;
+        transition: all 0.25s ease;
+        background-color: #ffffff;
+        color: #111844;
+    }
+
+        /* FOCUS */
+
+        .dataTables_filter input:focus {
+            border-color: #4B5694 !important;
+            box-shadow: 0 0 0 4px rgba(75, 86, 148, 0.12) !important;
+            outline: none !important;
+        }
+
+    /* =========================================
+                ENTRIES SELECT
+========================================= */
+
+    .dataTables_length select {
+        border-radius: 12px !important;
+        border: 1px solid rgba(114, 136, 174, 0.25) !important;
+        padding: 0.4rem 0.8rem !important;
+        margin: 0 6px;
+        background-color: white;
+        color: #111844;
+        transition: all 0.2s ease;
+    }
+
+        .dataTables_length select:focus {
+            border-color: #4B5694 !important;
+            box-shadow: 0 0 0 4px rgba(75, 86, 148, 0.12) !important;
+            outline: none !important;
+        }
+
+/* =========================================
+                PAGINATION
+========================================= */
+
+.dataTables_wrapper
+.dataTables_paginate {
+    margin-top: 1.5rem;
+}
+
+    /* BUTTONS */
+
+    .dataTables_wrapper
+    .dataTables_paginate
+    .paginate_button {
+        border-radius: 12px !important;
+        margin: 0 4px;
+        border: none !important;
+        transition: all 0.22s ease;
+        padding: 0.45rem 0.95rem !important;
+        color: #111844 !important;
+        font-weight: 600;
+    }
+
+        /* HOVER */
+
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button:hover {
+            background: rgba(114, 136, 174, 0.18) !important;
+            color: #111844 !important;
+        }
+
+        /* ACTIVE */
+
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button.current {
+            background: linear-gradient( 135deg, #4B5694, #7288AE ) !important;
+            color: white !important;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(75, 86, 148, 0.25);
+        }
+
+/* =========================================
+                    INFO
+========================================= */
+
+.dataTables_info {
+    margin-top: 1rem;
+    color: #7288AE;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+                EMPTY TABLE
+========================================= */
+
+.dataTables_empty {
+    padding: 40px !important;
+    color: #7288AE;
+    font-style: italic;
+}
+
+/* =========================================
+            RESPONSIVE BUTTON
+========================================= */
+
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
+    background-color: #4B5694 !important;
+    border-radius: 50%;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(75, 86, 148, 0.3);
+}

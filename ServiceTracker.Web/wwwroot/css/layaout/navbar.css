@@ -1,0 +1,89 @@
+﻿/* =========================================
+                MAIN HEADER
+========================================= */
+
+.st-main-header {
+    background-color: #f8f9fa !important;
+}
+
+/* =========================================
+            NAVBAR CAPSULE
+========================================= */
+
+.st-navbar-capsule {
+    background-color: rgba(30, 144, 255, 0.08) !important;
+    border: 1px solid rgba(30, 144, 255, 0.18) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+                BRAND / LOGO
+========================================= */
+
+.st-nav-brand {
+    color: #1a202c !important;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+    .st-nav-brand i {
+        color: #1e90ff;
+    }
+
+.navbar-logo {
+    width: auto;
+    height: 48px;
+}
+
+/* =========================================
+                NAV LINKS
+========================================= */
+
+.st-nav-link {
+    color: #4a5568 !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+    .st-nav-link:hover {
+        color: #1e90ff !important;
+        background-color: rgba(30, 144, 255, 0.08);
+    }
+
+/* =========================================
+            MOBILE TOGGLER
+========================================= */
+
+.st-toggler-custom {
+    padding: 4px 8px;
+    border: none !important;
+    border-radius: 8px;
+    background-color: rgba(30, 144, 255, 0.1) !important;
+}
+
+    .st-toggler-custom:focus {
+        box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.25) !important;
+    }
+
+/* =========================================
+            RESPONSIVE NAVBAR
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .st-nav-links-group {
+        padding-bottom: 10px;
+    }
+
+    .st-nav-link {
+        margin: 4px 0;
+        padding: 10px 15px !important;
+    }
+}

@@ -6,70 +6,100 @@
 
 <div class="container mt-4">
 
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<!-- Header -->
+<div class="st-services-header d-flex justify-content-between align-items-center mb-5">
 
-        <h2 class="st-form-header-green m-0">
+    <div>
+        <h2 class="st-services-title m-0">
             My Services
         </h2>
 
-        <a asp-action="Create"
-           class="btn st-btn-main">
-
-            <i class="bi bi-plus-circle-fill"></i>
-            Create Invoive
-
-        </a>
-
+        <p class="st-services-subtitle mb-0">
+            Manage your invoices and track your expenses
+        </p>
     </div>
 
+    <a asp-action="Create"
+       class="btn st-btn-main st-create-btn">
+
+        <i class="bi bi-plus-circle-fill"></i>
+        Create Invoice
+
+    </a>
+
+</div>
+
     <!-- Cards -->
-    <div class="row">
+
+    <div class="row g-4">
 
         @foreach (var service in Model)
         {
-            <div class="col-md-4 mb-4">
+            <div class="col-md-6 col-lg-4">
 
-                <div class="card st-card-container h-100 shadow-sm">
+                <div class="st-service-card">
 
-                    <!-- Image -->
-                    <div class="text-center p-3">
+                    <!-- IMAGE -->
+                    <div class="st-service-image-wrapper">
 
                         <img src="@service.ServiceImage"
-                             class="img-fluid"
-                             style="height:120px; object-fit:contain;" />
+                             class="st-service-image" />
 
                     </div>
 
-                    <!-- Body -->
-                    <div class="card-body text-center">
+                    <!-- BODY -->
+                    <div class="st-service-body">
 
-                        <h4 class="mb-3">
+                        <h4 class="st-service-title">
                             @service.ServiceName
                         </h4>
 
-                        <p class="mb-1">
-                            <strong>Invoices:</strong>
-                            @service.InvoiceCount
-                        </p>
+                        <!-- STATS -->
+                        <div class="st-service-stats">
 
-                        <p class="mb-3">
-                            <strong>Total Spent:</strong>
-                            $@service.TotalSpent
-                        </p>
+                            <div class="st-service-stat-box">
 
+                                <span class="st-service-stat-label">
+                                    Invoices
+                                </span>
+
+                                <span class="st-service-stat-value">
+                                    @service.InvoiceCount
+                                </span>
+
+                            </div>
+
+                            <div class="st-service-stat-box">
+
+                                <span class="st-service-stat-label">
+                                    Total
+                                </span>
+
+                                <span class="st-service-stat-value">
+                                    $@service.TotalSpent
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTON -->
                         <a asp-action="ByService"
                            asp-route-id="@service.ServiceId"
-                           class="btn st-btn-main">
+                           class="btn st-service-btn">
 
-                            View Invoices
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                            View Details
 
                         </a>
 
                     </div>
+
                 </div>
+
             </div>
         }
 
     </div>
+
 </div>

@@ -16,7 +16,7 @@
 
                     <!-- Header -->
                     <div class="mb-4 text-center">
-                        <h2 class="st-form-header color-text-deep-forest-green">
+                        <h2 class="st-form-header">
                             Edit Invoice
                         </h2>
                     </div>
@@ -36,7 +36,7 @@
                         <div class="mb-3">
 
                             <label asp-for="Invoice.ServiceId"
-                                   class="form-label">
+                                   class="st-label-highlight">
                                 Service
                             </label>
 
@@ -60,7 +60,7 @@
                         <div class="mb-3">
 
                             <label asp-for="Invoice.Amount"
-                                   class="form-label">
+                                   class="st-label-highlight">
                             </label>
 
                             <input asp-for="Invoice.Amount"
@@ -76,7 +76,7 @@
                         <div class="mb-3">
 
                             <label asp-for="Invoice.Date"
-                                   class="form-label">
+                                   class="st-label-highlight">
                             </label>
 
                             <input asp-for="Invoice.Date"
@@ -90,47 +90,98 @@
                         </div>
 
                         <!-- Original Invoice -->
-                        <div class="mb-3">
 
-                            <label class="form-label">
-                                Original Invoice PDF
+                        <div class="mb-4">
+
+                            <label class="st-label-highlight">
+                                Invoice File
                             </label>
 
                             <input type="file"
+                                   id="originalInvoiceInput"
                                    name="OriginalInvoiceFile"
-                                   class="form-control"
-                                   accept=".pdf" />
+                                   class="form-control st-input-modern st-file-upload"
+                                   accept=".pdf,image/*" />
+
+                            <!-- PREVIEW -->
+                            <div id="originalPreview"
+                                 class="st-file-preview d-none mt-3">
+
+                                <!-- PDF -->
+                                <iframe id="originalPdfPreview"
+                                        class="st-pdf-preview d-none">
+                                </iframe>
+
+                                <!-- IMAGE -->
+                                <img id="originalImagePreview"
+                                     class="st-image-preview d-none" />
+
+                                <!-- FILE INFO -->
+                                <div class="st-file-info">
+
+                                    <i class="bi bi-file-earmark-fill"></i>
+
+                                    <span id="originalFileName"></span>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                         <!-- Is Paid -->
 
-                        <div class="checkbox-wrapper-14 mb-4">
+                        <div class="form-check d-flex align-items-center mb-4">
 
-                            <input asp-for="Invoice.IsPaid"
+                            <input class="form-check-input st-checkbox"
                                    type="checkbox"
-                                   class="switch"
+                                   asp-for="Invoice.IsPaid"
                                    id="isPaidCheckbox" />
 
-                            <label asp-for="Invoice.IsPaid">
-
+                            <label class="st-checkbox-label">
+                                Paid
                             </label>
 
                         </div>
 
 
                         <!-- Payment Proof -->
+
                         <div class="mb-4">
 
-                            <label class="form-label">
-                                Payment Proof PDF
+                            <label class="st-label-highlight">
+                                Payment Proof
                             </label>
 
                             <input type="file"
-                                   name="PaymentProofFile"
                                    id="paymentProofInput"
-                                   class="form-control"
-                                   accept=".pdf" />
+                                   name="PaymentProofFile"
+                                   class="form-control st-input-modern st-file-upload"
+                                   accept=".pdf,image/*" />
+
+                            <!-- PREVIEW -->
+                            <div id="paymentPreview"
+                                 class="st-file-preview d-none mt-3">
+
+                                <!-- PDF -->
+                                <iframe id="paymentPdfPreview"
+                                        class="st-pdf-preview d-none">
+                                </iframe>
+
+                                <!-- IMAGE -->
+                                <img id="paymentImagePreview"
+                                     class="st-image-preview d-none" />
+
+                                <!-- FILE INFO -->
+                                <div class="st-file-info">
+
+                                    <i class="bi bi-file-earmark-fill"></i>
+
+                                    <span id="paymentFileName"></span>
+
+                                </div>
+
+                            </div>
 
                         </div>
 
@@ -138,7 +189,7 @@
                         <div class="d-flex justify-content-between">
 
                             <a asp-action="Index"
-                               class="btn btn-secondary">
+                               class="btn st-btn-back">
 
                                 Back
 
@@ -147,8 +198,7 @@
                             <button type="submit"
                                     class="btn st-btn-main">
 
-                                
-                                    Edit Invoice
+                                Create Invoice
 
                             </button>
 
@@ -168,6 +218,9 @@
 @section Scripts
 {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/invoice/invoice-file-preview.js" asp-append-version="true"></script>
+    <script src="~/js/invoice/invoice-init.js" asp-append-version="true"></script>
 
     <script>
 

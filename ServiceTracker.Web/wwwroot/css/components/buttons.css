@@ -1,0 +1,78 @@
+﻿/* =========================================
+                MAIN BUTTON
+========================================= */
+
+.st-btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient( 135deg, #4B5694, #7288AE );
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(75, 86, 148, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+    /* Hover */
+
+    .st-btn-main:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+        box-shadow: 0 10px 24px rgba(75, 86, 148, 0.35);
+    }
+
+    /* Active */
+
+    .st-btn-main:active {
+        transform: scale(0.98);
+    }
+
+    /* Icon */
+
+    .st-btn-main i {
+        font-size: 1rem;
+    }
+
+
+/* =========================================
+                BACK BUTTON
+========================================= */
+
+.st-btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.4rem;
+    color: #111844;
+    font-weight: 700;
+    background-color: #ffffff;
+    border: 1px solid rgba(114, 136, 174, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(17, 24, 68, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+    /* Hover */
+
+    .st-btn-back:hover {
+        transform: translateY(-2px);
+        color: #4B5694;
+        background-color: #F8FAFC;
+        border-color: #4B5694;
+        box-shadow: 0 8px 22px rgba(17, 24, 68, 0.10);
+    }
+
+    /* Active */
+
+    .st-btn-back:active {
+        transform: scale(0.98);
+    }
+
+    /* Icon */
+
+    .st-btn-back i {
+        font-size: 0.95rem;
+    }

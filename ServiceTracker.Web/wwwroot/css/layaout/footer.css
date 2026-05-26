@@ -1,0 +1,25 @@
+﻿/* =========================================
+                    FOOTER
+========================================= */
+
+.st-footer {
+    padding: 1.5rem 0;
+    background-color: #111844 !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    border-top: 1px solid rgba(75, 86, 148, 0.2) !important;
+}
+
+
+    /* =========================================
+                FOOTER LINKS
+========================================= */
+
+    .st-footer a {
+        color: #EAE0CF !important;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .st-footer a:hover {
+            text-decoration: underline;
+        }

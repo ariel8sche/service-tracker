@@ -1,0 +1,78 @@
+﻿/* =========================================
+                PRIVACY PAGE
+========================================= */
+
+.st-privacy-section {
+    padding: 5rem 0;
+    background: #f8f9fa;
+}
+
+
+/* =========================================
+                HEADER
+========================================= */
+
+.st-privacy-header {
+    margin-bottom: 3rem;
+}
+
+.st-privacy-title {
+    color: #111844;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+.st-privacy-subtitle {
+    color: #6b7280;
+    font-size: 1.1rem;
+}
+
+
+/* =========================================
+            LAST UPDATED
+========================================= */
+
+.st-privacy-updated {
+    margin-bottom: 2rem;
+    color: #7288AE;
+    font-weight: 600;
+}
+
+
+/* =========================================
+            CONTENT BLOCKS
+========================================= */
+
+.st-privacy-block {
+    margin-bottom: 2.5rem;
+}
+
+    .st-privacy-block:last-child {
+        margin-bottom: 0;
+    }
+
+
+/* =========================================
+                BLOCK TITLE
+========================================= */
+
+.st-privacy-block-title {
+    color: #111844;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+
+/* =========================================
+                BLOCK TEXT
+========================================= */
+
+.st-privacy-block-text {
+    color: #4b5563;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 0;
+}

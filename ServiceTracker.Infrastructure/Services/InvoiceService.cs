@@ -3,6 +3,7 @@ using ServiceTracker.Contracts.DTOs.Invoices;
 using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
 using ServiceTracker.Contracts.DTOs.MonthlyExpenses;
 using ServiceTracker.Contracts.DTOs.Services;
+using ServiceTracker.Contracts.DTOs.ServiceStatistics;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Entities;
 using ServiceTracker.Web.Data;
@@ -118,9 +119,7 @@ namespace ServiceTracker.Infrastructure.Services
         // ========================
         // GET BY ID
         // ========================
-        public async Task<InvoiceDto> GetByIdAsync(
-            int id,
-            string userId)
+        public async Task<InvoiceDto> GetByIdAsync(int id, string userId)
         {
             var invoice = await _context.Invoices
                 .Where(i =>
@@ -283,6 +282,115 @@ namespace ServiceTracker.Infrastructure.Services
                     TotalAmount = g.Amount
                 })
                 .ToListAsync();
+        }
+
+        // ========================
+        // GET SERVICE STATISTICS
+        // ========================
+
+        public async Task<ServiceStatisticsDto> GetServiceStatisticsAsync(string userId, int serviceId)
+        {
+            var invoices = await _context.Invoices
+                .Where(i => i.UserId == userId && i.ServiceId == serviceId)
+                .ToListAsync();
+
+            if (!invoices.Any())
+            {
+                return new ServiceStatisticsDto
+                {
+                    AverageExpense = 0,
+                    TotalSpent = 0,
+                    MonthlyChangePercentage = 0,
+                    HighestExpense = null!,
+                    LowestExpense = null!
+                };
+            }
+
+            // Highest Expense
+            var highestInvoice = invoices
+                .OrderByDescending(i => i.Amount)
+                .First();
+
+            // Lowest Expense
+            var lowestInvoice = invoices
+                .OrderBy(i => i.Amount)
+                .First();
+
+
+            var serviceStatistics = new ServiceStatisticsDto
+            {
+                AverageExpense = invoices.Average(i => i.Amount),
+
+                TotalSpent = invoices.Sum(i => i.Amount),
+
+                HighestExpense = new MonthlyExpensesDto
+                {
+                    Month = highestInvoice.Date.ToString("MMM yy"),
+
+                    TotalAmount = highestInvoice.Amount
+                },
+
+
+                LowestExpense = new MonthlyExpensesDto
+                {
+                    Month = lowestInvoice.Date.ToString("MMM yy"),
+
+                    TotalAmount = lowestInvoice.Amount
+                },
+                
+                MonthlyChangePercentage = CalculateMonthlyChangePercentage(invoices)
+            };
+
+            return serviceStatistics;
+        }
+
+        // ========================
+        // HELPER: CALCULATE MONTHLY CHANGE PERCENTAGE
+        // ========================
+
+        private decimal CalculateMonthlyChangePercentage(
+    List<Invoice> invoices)
+        {
+            if (invoices.Count < 2)
+                return 0;
+
+            // Agrupar por mes/año
+            var monthlyTotals = invoices
+                .GroupBy(i => new
+                {
+                    i.Date.Year,
+                    i.Date.Month
+                })
+                .Select(g => new
+                {
+                    g.Key.Year,
+                    g.Key.Month,
+                    Total = g.Sum(i => i.Amount)
+                })
+                .OrderBy(g => g.Year)
+                .ThenBy(g => g.Month)
+                .ToList();
+
+            // Necesitamos mínimo 2 meses
+            if (monthlyTotals.Count < 2)
+                return 0;
+
+            var currentMonth =
+                monthlyTotals.Last();
+
+            var previousMonth =
+                monthlyTotals[^2];
+
+            // Evitar división por 0
+            if (previousMonth.Total == 0)
+                return 0;
+
+            var percentage =
+                ((currentMonth.Total - previousMonth.Total)
+                / previousMonth.Total)
+                * 100;
+
+            return Math.Round(percentage, 2);
         }
     }
 }

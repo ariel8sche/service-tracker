@@ -119,15 +119,6 @@
 
                                     </a>
 
-                                    <!-- Delete -->
-                                    @*                                 <a asp-action="Delete"
-                                   asp-route-id="@invoice.Id"
-                                   class="btn btn-danger btn-sm">
-
-                                    <i class="bi bi-trash-fill"></i> Delete
-
-                                </a> *@
-
                                     <a onclick="Delete('/Client/Invoices/Delete/@invoice.Id')"
                                        class="btn btn-danger btn-sm text-white">
 
@@ -159,40 +150,197 @@
 
     </div>
 
-    <br />
+    <div class="text-center mt-4 mb-4">
 
-    <div class="container mb-5">
+        <h3 class="st-section-subtitle">
+            Expense Trend Analysis
+        </h3>
 
-            <div class="d-flex justify-content-center align-items-center gap-2 mt-3 mb-5">
+        <p class="st-section-description">
+            Analyze how your expenses evolved over time.
+        </p>
 
-                <button class="btn btn-outline-primary filter-btn"
-                        data-range="2">
-                    2M
-                </button>
+    </div>
 
-                <button class="btn btn-outline-primary filter-btn"
-                        data-range="3">
-                    3M
-                </button>
+    <div class="container mb-4">
 
-                <button class="btn btn-outline-primary filter-btn"
-                        data-range="6">
-                    6M
-                </button>
+        <div class="chart-filters-container">
 
-                <button class="btn btn-outline-primary filter-btn"
-                        data-range="12">
-                    12M
-                </button>
+            <button class="btn filter-btn"
+                    data-range="2">
+                2M
+            </button>
 
-                <button class="btn btn-outline-primary filter-btn"
-                        data-range="all">
-                    ALL
-                </button>
+            <button class="btn filter-btn"
+                    data-range="3">
+                3M
+            </button>
+
+            <button class="btn filter-btn"
+                    data-range="6">
+                6M
+            </button>
+
+            <button class="btn filter-btn"
+                    data-range="12">
+                12M
+            </button>
+
+            <button class="btn filter-btn"
+                    data-range="all">
+                ALL
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4 mb-4">
+
+        <h3 class="st-section-subtitle">
+            Expense Statistics
+        </h3>
+
+        <p class="st-section-description">
+            Key insights based on your invoice history.
+        </p>
+
+    </div>
+
+    <div class="row g-4 mt-4">
+
+        <!-- Monthly Change -->
+        @{
+            var change =
+            Model.ServiceStatistics.MonthlyChangePercentage;
+
+            var changeClass =
+            change > 0
+                ? "text-danger"
+            : change < 0
+                ? "text-success"
+                : "text-secondary";
+
+            var changeIcon =
+            change > 0
+                ? "bi-graph-up-arrow"
+            : change < 0
+                ? "bi-graph-down-arrow"
+                : "bi-dash-circle";
+        }
+
+        <div class="col-md-3">
+
+            <div class="st-stat-card">
+
+                <div class="st-stat-icon bg-danger-subtle">
+                    <i class="bi @changeIcon"></i>
+                </div>
+
+                <h6 class="st-stat-title">
+                    Monthly Change
+                </h6>
+
+                <h3 class="st-stat-value @changeClass">
+                    @change.ToString("0.##")%
+                </h3>
 
             </div>
 
+        </div>
+
+        <!-- Average -->
+        <div class="col-md-3">
+
+            <div class="st-stat-card">
+
+                <div class="st-stat-icon bg-primary-subtle">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+                <h6 class="st-stat-title">
+                    Average Expense
+                </h6>
+
+                <h3 class="st-stat-value">
+                    @Model.ServiceStatistics.AverageExpense.ToString("C")
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- Highest -->
+        <div class="col-md-3">
+
+            <div class="st-stat-card">
+
+                <div class="st-stat-icon bg-warning-subtle">
+                    <i class="bi bi-arrow-up-circle"></i>
+                </div>
+
+                <h6 class="st-stat-title">
+                    Highest Expense
+                </h6>
+
+                <h3 class="st-stat-value">
+                    @Model.ServiceStatistics.HighestExpense.TotalAmount.ToString("C")
+                </h3>
+                <h4 class="st-stat-subtext">
+                    @Model.ServiceStatistics.HighestExpense.Month
+                </h4>
+
+            </div>
+
+        </div>
+
+        <!-- Lowest -->
+        <div class="col-md-3">
+
+            <div class="st-stat-card">
+
+                <div class="st-stat-icon bg-warning-subtle">
+                    <i class="bi bi-arrow-down-circle"></i>
+                </div>
+
+                <h6 class="st-stat-title">
+                    Lowest Expense
+                </h6>
+
+                <h3 class="st-stat-value">
+                    @Model.ServiceStatistics.LowestExpense.TotalAmount.ToString("C")
+                </h3>
+                <h4 class="st-stat-subtext">
+                    @Model.ServiceStatistics.LowestExpense.Month
+                </h4>
+
+            </div>
+
+        </div>
+
+        <!-- Total -->
+        <div class="col-md-3">
+
+            <div class="st-stat-card">
+
+                <div class="st-stat-icon bg-success-subtle">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <h6 class="st-stat-title">
+                    Total Spent
+                </h6>
+
+                <h3 class="st-stat-value">
+                    @Model.ServiceStatistics.TotalSpent.ToString("C")
+                </h3>
+
+            </div>
+
+        </div>
+
     </div>
+
 
 </div>
 
@@ -218,5 +366,8 @@
 
     </script>
 
-    <script src="~/js/invoice.js"></script>
+    <script src="~/js/invoice.js" asp-append-version="true"></script>
+    <script src="~/js/invoice/invoice-table.js" asp-append-version="true"></script>
+    <script src="~/js/invoice/invoice-delete.js" asp-append-version="true"></script>
+    <script src="~/js/invoice/invoice-chart.js" asp-append-version="true"></script>
 }

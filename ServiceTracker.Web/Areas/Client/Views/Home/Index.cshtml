@@ -4,111 +4,185 @@
 
 <div class="container">
     <!-- Hero Section -->
-    <section class="st-hero shadow-lg text-center text-md-start">
-        <div class="row align-items-center">
-            <div class="col-md-7 ps-md-5">
-                <h1 class="st-hero-title mb-3">Toma el control de tus servicios</h1>
-                <p class="st-hero-subtitle mb-4">
-                    Gestiona facturas, analiza variaciones de precios y mantén tus comprobantes
-                    organizados en un solo lugar. Simple, moderno y eficiente.
-                </p>
-                <div class="d-flex gap-3 justify-content-center justify-content-md-start">
-                    <a asp-controller="Invoices" asp-action="Index" class="btn st-btn-main px-4 py-2">
-                        Ver mis Servicios
-                    </a>
-                    <a href="#features" class="btn st-btn-back px-4 py-2">
-                        Saber más
-                    </a>
-                </div>
+
+    <section class="st-hero">
+
+        <div class="container">
+
+            <h1 class="st-hero-title">
+                Track your
+                <span>services</span>
+                smarter
+            </h1>
+
+            <p class="st-hero-subtitle">
+                Manage invoices, monitor expenses,
+                upload payment proofs and visualize
+                your financial activity in one place.
+            </p>
+
+            <div class="st-hero-buttons">
+
+                <a asp-controller="Invoices" asp-action="Index" class="btn st-btn-hero-primary">
+                    My Services
+                </a>
+
+                <a href="#features" class=" btn st-btn-hero-secondary">
+                    Learn More
+                </a>
+
             </div>
-            <div class="col-md-5 d-none d-md-block text-center">
-                <i class="bi bi-graph-up-arrow" style="font-size: 10rem; color: rgba(223, 255, 0, 0.2);"></i>
-            </div>
+
         </div>
+
     </section>
 
     <!-- Features Section -->
     <section id="features" class="py-5">
-        <h2 class="text-center mb-5 fw-bold" style="color: #1A4D2E;">¿Qué puedes hacer en ServiceTracker?</h2>
 
-        <div class="row g-4">
-            <!-- Feature 1 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-receipt"></i>
+        <div class="container">
+
+            <h2 class="text-center st-section-title">
+                What Can You Do with ServiceTracker?
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Invoice Management
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Track your electricity, gas, internet, and other expenses.
+                            Stay in full control of your due dates.
+                        </p>
+
                     </div>
-                    <h4 class="st-feature-title">Gestión de Facturas</h4>
-                    <p class="st-feature-text">
-                        Registra tus gastos de luz, gas, internet y más. Mantén un control riguroso de tus vencimientos.
-                    </p>
+
                 </div>
+
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Expense Analysis
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Visualize how your prices change over
+                            3, 6, 9, or 12 month periods with dynamic charts.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Digital Receipts
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Upload and associate payment tickets or PDF files
+                            with each invoice so you never lose proof of payment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-tags"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Categorization
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Organize your finances by linking each invoice
+                            to specific services.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Complete History
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Access your full payment history with advanced
+                            filters by date or service.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="st-feature-card">
+
+                        <div class="st-icon-box">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <h4 class="st-feature-title">
+                            Security
+                        </h4>
+
+                        <p class="st-feature-text">
+                            Your data and payment proofs are securely protected
+                            and linked to your user account.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <!-- Feature 2 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-bar-chart-line"></i>
-                    </div>
-                    <h4 class="st-feature-title">Análisis de Variación</h4>
-                    <p class="st-feature-text">
-                        Visualiza cómo cambian tus precios en periodos de 3, 6, 9 o 12 meses con gráficos dinámicos.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-cloud-arrow-up"></i>
-                    </div>
-                    <h4 class="st-feature-title">Comprobantes Digitales</h4>
-                    <p class="st-feature-text">
-                        Sube y asocia tus tickets o archivos PDF de pago a cada factura para nunca perder una constancia.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-tags"></i>
-                    </div>
-                    <h4 class="st-feature-title">Categorización</h4>
-                    <p class="st-feature-text">
-                        Asocia cada factura a servicios existentes y organiza tus finanzas por tipo de consumo.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 5 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-                    <h4 class="st-feature-title">Historial Completo</h4>
-                    <p class="st-feature-text">
-                        Accede a todo tu histórico de pagos con filtros avanzados por fecha o tipo de servicio.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 6 -->
-            <div class="col-md-4">
-                <div class="st-feature-card">
-                    <div class="st-icon-box">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-                    <h4 class="st-feature-title">Seguridad</h4>
-                    <p class="st-feature-text">
-                        Tus datos y comprobantes están protegidos y vinculados de forma segura a tu cuenta de usuario.
-                    </p>
-                </div>
-            </div>
         </div>
+
     </section>
 </div>

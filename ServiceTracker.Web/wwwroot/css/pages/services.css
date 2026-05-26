@@ -1,0 +1,46 @@
+﻿/* =========================================
+                SERVICES PAGE
+========================================= */
+
+/* =========================================
+                PAGE HEADER
+========================================= */
+
+.st-services-header {
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(114, 136, 174, 0.25);
+    border-radius: 22px;
+    background: linear-gradient( 135deg, rgba(75, 86, 148, 0.12), rgba(114, 136, 174, 0.18) );
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(17, 24, 68, 0.08);
+    transition: all 0.3s ease;
+}
+
+    .st-services-header:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(17, 24, 68, 0.12);
+    }
+
+
+/* =========================================
+                PAGE TITLE
+========================================= */
+
+.st-services-title {
+    color: #111844;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+
+/* =========================================
+                PAGE SUBTITLE
+========================================= */
+
+.st-services-subtitle {
+    margin-top: 0.35rem;
+    color: #7288AE;
+    font-size: 0.95rem;
+    font-weight: 500;
+}

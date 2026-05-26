@@ -15,31 +15,18 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
     [Authorize]
     public class InvoicesController : Controller
     {
+        private readonly IWebHostEnvironment _hostingEnvironment;
         private readonly IInvoiceService _invoiceService;
         private readonly IServiceService _serviceService;
-        private readonly IWebHostEnvironment _hostingEnvironment;
 
+        // =========================
+        // CONSTRUCTOR
+        // =========================
         public InvoicesController(IInvoiceService invoiceService, IServiceService serviceService, IWebHostEnvironment hostingEnvironment)
         {
             _invoiceService = invoiceService;
             _serviceService = serviceService;
             _hostingEnvironment = hostingEnvironment;
-        }
-
-        // =========================
-        // INDEX
-        // =========================
-
-        [HttpGet]
-        public async Task<IActionResult> Index()
-        {
-            var userId = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
-
-            var services = await _invoiceService
-                .GetUserServicesAsync(userId!);
-
-            return View(services);
         }
 
         // =========================
@@ -73,9 +60,8 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-
             var vm = new CreateInvoiceVM();
-            
+
             await LoadServicesAsync(vm);
 
             return View(vm);
@@ -83,8 +69,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            CreateInvoiceVM vm)
+        public async Task<IActionResult> Create(CreateInvoiceVM vm)
         {
             if (!ModelState.IsValid)
             {
@@ -212,6 +197,73 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
         }
 
         // =========================
+        // DELETE
+        // =========================
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var userId = User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
+            try
+            {
+                // existing invoice
+                var invoice = await _invoiceService.GetByIdAsync(id, userId!);
+
+                // Delete invoice from database
+                await _invoiceService.DeleteAsync(id, userId!);
+
+                // Delete associated files
+
+                string rootPath = _hostingEnvironment.WebRootPath;
+
+                var originalInvoicePath = Path.Combine(
+                    rootPath,
+                    invoice.OriginalFilePath.TrimStart('/').Replace("/", "\\"));
+
+                if (System.IO.File.Exists(originalInvoicePath))
+                {
+                    System.IO.File.Delete(originalInvoicePath);
+                }
+
+                if (!string.IsNullOrEmpty(invoice.PaymentProofPath))
+                {
+                    var paymentProofPath = Path.Combine(
+                        rootPath,
+                        invoice.PaymentProofPath.TrimStart('/').Replace("/", "\\"));
+
+                    if (System.IO.File.Exists(paymentProofPath))
+                    {
+                        System.IO.File.Delete(paymentProofPath);
+                    }
+                }
+
+                var remainingInvoices = await _invoiceService.GetByServiceAsync(
+                        invoice.ServiceId,
+                        userId!);
+
+                if (!remainingInvoices.Any())
+                {
+                    return Json(new
+                    {
+                        success = true,
+                        redirectUrl = Url.Action(nameof(Index))
+                    });
+                }
+                else
+                {
+                    return Json(new
+                    {
+                        success = true
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        // =========================
         // EDIT - GET
         // =========================
         [HttpGet]
@@ -219,7 +271,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
         {
             var userId = User.FindFirstValue(
                     ClaimTypes.NameIdentifier);
-            
+
             try
             {
                 var invoice = await _invoiceService.GetByIdAsync(id, userId);
@@ -252,8 +304,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-    EditInvoiceVM vm)
+        public async Task<IActionResult> Edit(EditInvoiceVM vm)
         {
             if (!ModelState.IsValid)
             {
@@ -393,9 +444,9 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
                         existingInvoice.PaymentProofPath;
                 }
 
-                    await _invoiceService.UpdateAsync(
-                        vm.Invoice,
-                        userId!);
+                await _invoiceService.UpdateAsync(
+                    vm.Invoice,
+                    userId!);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -410,79 +461,26 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
         }
 
         // =========================
-        // DELETE
+        // INDEX
         // =========================
-        [HttpDelete]
-        public async Task<IActionResult> Delete(int id)
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
             var userId = User.FindFirstValue(
                 ClaimTypes.NameIdentifier);
-            try
-            {
-                // existing invoice
-                var invoice = await _invoiceService.GetByIdAsync(id, userId!);
 
-                // Delete invoice from database
-                await _invoiceService.DeleteAsync(id, userId!);
+            var services = await _invoiceService
+                .GetUserServicesAsync(userId!);
 
-                // Delete associated files
-
-                string rootPath = _hostingEnvironment.WebRootPath;
-
-                var originalInvoicePath = Path.Combine(
-                    rootPath,
-                    invoice.OriginalFilePath.TrimStart('/').Replace("/", "\\"));
-
-                if (System.IO.File.Exists(originalInvoicePath))
-                {
-                    System.IO.File.Delete(originalInvoicePath);
-                }
-
-                if (!string.IsNullOrEmpty(invoice.PaymentProofPath))
-                {
-                    var paymentProofPath = Path.Combine(
-                        rootPath,
-                        invoice.PaymentProofPath.TrimStart('/').Replace("/", "\\"));
-
-                    if (System.IO.File.Exists(paymentProofPath))
-                    {
-                        System.IO.File.Delete(paymentProofPath);
-                    }
-                }
-
-                var remainingInvoices = await _invoiceService.GetByServiceAsync(
-                        invoice.ServiceId,
-                        userId!);
-
-                if (!remainingInvoices.Any())
-                {
-                    return Json(new
-                    {
-                        success = true,
-                        redirectUrl = Url.Action(nameof(Index))
-                    });
-                }
-                else
-                {
-                    return Json(new
-                    {
-                        success = true
-                    });
-                }
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message });
-            }
+            return View(services);
         }
-
 
         // =========================
         // PRIVATE METHODS
         // =========================
 
-        private async Task LoadServicesAsync(
-            IHasServices vm)
+        private async Task LoadServicesAsync(IHasServices vm)
         {
             var services = await _serviceService
                 .GetAllAsync();
@@ -503,6 +501,9 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
             vm.ServiceExpenses = await _invoiceService
                 .GetServiceMonthlyExpensesAsync(userId, vm.Service.Id);
+
+            vm.ServiceStatistics = await _invoiceService
+                .GetServiceStatisticsAsync(userId, vm.Service.Id);
         }
     }
 }

@@ -1,0 +1,53 @@
+﻿/* =========================================
+            CHART FILTER BUTTONS
+========================================= */
+.filter-btn {
+    min-width: 72px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 14px !important;
+    border: 1px solid rgba(75, 86, 148, 0.15) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: #4B5694 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 4px 14px rgba(17, 24, 68, 0.06);
+}
+
+    /* HOVER */
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        background: #7288AE !important;
+        color: white !important;
+        border-color: #7288AE !important;
+        box-shadow: 0 8px 20px rgba(75, 86, 148, 0.25);
+    }
+
+    /* ACTIVE */
+    .filter-btn.active {
+        background: linear-gradient( 135deg, #4B5694 0%, #7288AE 100% ) !important;
+        color: white !important;
+        border-color: transparent !important;
+        box-shadow: 0 10px 24px rgba(75, 86, 148, 0.35);
+        transform: translateY(-2px);
+    }
+
+    /* CLICK */
+    .filter-btn:active {
+        transform: scale(0.97);
+    }
+
+/* CONTAINER */
+.chart-filters-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(114, 136, 174, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(17, 24, 68, 0.06);
+}

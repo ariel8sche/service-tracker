@@ -15,19 +15,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" />
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-toggleable-sm st-navbar box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand st-nav-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-receipt me-2"></i>ServiceTracker
+    <header class="st-main-header py-3">
+        <div class="container-fluid px-md-5">
+            <nav class="navbar navbar-expand-lg st-navbar-capsule px-4 py-3">
+
+                <a class="navbar-brand st-nav-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" alt="Alternate Text" class="navbar-logo"/>ServiceTracker
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
-                        style="border-color: #DFFF00;">
-                    <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+
+                <button class="navbar-toggler st-toggler-custom" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="navbar-collapse collapse justify-content-between">
+                    <ul class="navbar-nav mx-auto st-nav-links-group">
                         <li class="nav-item">
                             <a class="nav-link st-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
@@ -47,10 +49,14 @@
                             </li>
                         }
                     </ul>
-                    <partial name="_LoginPartial" />
+
+                    <div class="st-login-area">
+                        <partial name="_LoginPartial" />
+                    </div>
                 </div>
-            </div>
-        </nav>
+
+            </nav>
+        </div>
     </header>
 
     <!-- Cambios en el Main -->

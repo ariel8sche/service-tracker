@@ -1,9 +1,14 @@
 ﻿@model IEnumerable<ServiceTracker.Domain.Identity.ApplicationUser>
+
 @{
     ViewData["Title"] = "Users";
 }
 
 <div class="container mt-4">
+
+    <!-- =========================================
+                    HEADER
+    ========================================== -->
 
     <div class="d-flex justify-content-between align-items-center mb-4">
 
@@ -11,7 +16,8 @@
             Users
         </h2>
 
-        <a asp-area="Identity" asp-page="/Account/Register"
+        <a asp-area="Identity"
+           asp-page="/Account/Register"
            class="btn st-btn-main">
 
             <i class="bi bi-plus-circle-fill"></i>
@@ -24,58 +30,97 @@
     <br />
     <br />
 
-    @if (Model.Count() > 0)
+    @if (Model.Any())
     {
-        <div class="table-responsive">
+        <!-- =========================================
+                        TABLE CARD
+        ========================================== -->
 
-            <table id="tblUsers"
-                   class="table table-striped table-bordered table-hover align-middle">
+        <div class="st-card-container">
 
-                <thead>
-                    <tr>
-                        <th>Id</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+            <div class="table-responsive">
 
-                <tbody>
-                    @foreach(var item in Model)
-                    {
+                <table id="tblUsers"
+                       class="table st-table align-middle">
+
+                    <thead class="st-table-header">
+
                         <tr>
-                            <td>@item.Id</td>
-                            <td>@item.Name</td>
-                            <td>@item.Email</td>
-                            <td>
-                                @if (item.LockoutEnd != null && item.LockoutEnd > DateTime.Now)
-                                {
-                                    <a class="btn btn-success text-white"
-                                       asp-action="Activate"
-                                       asp-route-id="@item.Id">
 
-                                        <i class="bi bi-unlock-fill"></i>
-                                        Unlock User
+                            <th>Id</th>
 
-                                    </a>
-                                }
-                                else
-                                {
-                                    <a class="btn btn-danger text-white"
-                                       asp-action="Deactivate"
-                                       asp-route-id="@item.Id">
+                            <th>Name</th>
 
-                                        <i class="bi bi-lock-fill"></i>
-                                        Lock User
+                            <th>Email</th>
 
-                                    </a>
-                                }
-                            </td>
+                            <th class="text-center">
+                                Actions
+                            </th>
+
                         </tr>
-                    }
-                </tbody>
 
-            </table>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @item.Id
+                                </td>
+
+                                <td>
+                                    @item.Name
+                                </td>
+
+                                <td>
+                                    @item.Email
+                                </td>
+
+                                <td>
+
+                                    <div class="d-flex justify-content-center">
+
+                                        @if (
+                                                                        item.LockoutEnd != null &&
+                                                                        item.LockoutEnd > DateTime.Now
+                                                                        )
+                                        {
+                                            <a class="btn btn-success text-white st-table-action-btn"
+                                               asp-action="Activate"
+                                               asp-route-id="@item.Id">
+
+                                                <i class="bi bi-unlock-fill"></i>
+                                                Unlock User
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-danger text-white st-table-action-btn"
+                                               asp-action="Deactivate"
+                                               asp-route-id="@item.Id">
+
+                                                <i class="bi bi-lock-fill"></i>
+                                                Lock User
+
+                                            </a>
+                                        }
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
     }
