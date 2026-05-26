@@ -1,0 +1,30 @@
+﻿.st-manage-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid rgba(75, 86, 148, 0.12);
+    box-shadow: 0 10px 25px rgba(17, 24, 68, 0.06);
+}
+
+.st-manage-link {
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: rgb(114, 136, 174);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+    .st-manage-link:hover {
+        background: rgba(75, 86, 148, 0.08);
+        color: rgb(75, 86, 148);
+    }
+
+    .st-manage-link.active {
+        background: rgb(17, 24, 68);
+        color: rgb(234, 224, 207);
+        font-weight: 500;
+    }

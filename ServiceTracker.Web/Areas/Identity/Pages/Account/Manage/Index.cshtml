@@ -1,30 +1,51 @@
 ﻿@page
 @model IndexModel
+
 @{
     ViewData["Title"] = "Profile";
     ViewData["ActivePage"] = ManageNavPages.Index;
 }
 
-<h3>@ViewData["Title"]</h3>
-<partial name="_StatusMessage" for="StatusMessage" />
-<div class="row">
-    <div class="col-md-6">
-        <form id="profile-form" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
-                <label asp-for="Username" class="form-label"></label>
+<div class="st-auth-wrapper">
+
+    <div class="st-auth-card">
+
+        <div class="st-auth-header">
+            <h1>Profile</h1>
+            <p>Manage your personal information</p>
+        </div>
+
+        <partial name="_StatusMessage" for="StatusMessage" />
+
+        <form id="profile-form" method="post" class="st-auth-form">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Username (read only) -->
+            <div class="st-form-group">
+                <label asp-for="Username"></label>
+                <input asp-for="Username"
+                       class="st-input"
+                       disabled />
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number."/>
-                <label asp-for="Input.PhoneNumber" class="form-label"></label>
+
+            <!-- Phone -->
+            <div class="st-form-group">
+                <label asp-for="Input.PhoneNumber"></label>
+                <input asp-for="Input.PhoneNumber"
+                       class="st-input"
+                       placeholder="Enter your phone number" />
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
             </div>
-            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
-        </form>
-    </div>
-</div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+            <button id="update-profile-button"
+                    type="submit"
+                    class="st-btn-primary w-100">
+                Save changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

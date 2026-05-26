@@ -1,0 +1,41 @@
+﻿.st-form-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(114, 136, 174);
+    margin: 18px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.st-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.st-role-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.st-role-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(75, 86, 148, 0.25);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .st-role-option:hover {
+        background: rgba(75, 86, 148, 0.08);
+    }
+
+    .st-role-option input {
+        accent-color: rgb(75, 86, 148);
+    }

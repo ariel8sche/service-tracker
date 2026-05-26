@@ -1,0 +1,96 @@
+﻿.st-auth-wrapper {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    background-color: #f8f9fa;
+}
+
+.st-auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(17, 24, 68, 0.12);
+    border: 1px solid rgba(75, 86, 148, 0.1);
+}
+
+.st-auth-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: rgb(17, 24, 68);
+    margin-bottom: 6px;
+}
+
+.st-auth-header p {
+    font-size: 14px;
+    color: rgb(114, 136, 174);
+    margin-bottom: 24px;
+}
+
+.st-form-group {
+    margin-bottom: 16px;
+}
+
+    .st-form-group label {
+        font-size: 13px;
+        color: rgb(75, 86, 148);
+        margin-bottom: 6px;
+        display: block;
+    }
+
+.st-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(75, 86, 148, 0.25);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+    .st-input:focus {
+        border-color: rgb(75, 86, 148);
+        box-shadow: 0 0 0 3px rgba(75, 86, 148, 0.15);
+    }
+
+.st-form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: rgb(114, 136, 174);
+}
+
+.st-btn-primary {
+    background: rgb(17, 24, 68);
+    color: rgb(234, 224, 207);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .st-btn-primary:hover {
+        background: rgb(75, 86, 148);
+    }
+
+.st-auth-links {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+    .st-auth-links a {
+        color: rgb(75, 86, 148);
+        text-decoration: none;
+    }
+
+        .st-auth-links a:hover {
+            text-decoration: underline;
+        }

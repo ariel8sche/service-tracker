@@ -1,0 +1,38 @@
+﻿.st-back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    /* base: fondo claro cálido (tu accent) */
+    background: rgb(17, 24, 68);
+    /* borde sutil */
+    border: 2px solid rgb(234, 224, 207, 0.70);
+    /* sombra suave tipo dashboard */
+    box-shadow: 0 10px 25px rgba(17, 24, 68, 0.18);
+    /* color del icono */
+    color: rgb(234, 224, 207);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 9999;
+}
+    .st-back-to-top:hover {
+        transform: translateY(-2px) scale(1.05);
+        background: rgb(75, 86, 148);
+        color: rgb(234, 224, 207);
+        box-shadow: 0 12px 30px rgba(17, 24, 68, 0.28);
+    }
+
+    /* estado visible */
+    .st-back-to-top.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
