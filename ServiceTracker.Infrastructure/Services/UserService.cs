@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Contracts.DTOs.Services;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Identity;
-using ServiceTracker.Web.Data;
+using ServiceTracker.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -2,7 +2,7 @@
 using ServiceTracker.Contracts.DTOs.Services;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Entities;
-using ServiceTracker.Web.Data;
+using ServiceTracker.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;

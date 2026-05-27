@@ -79,6 +79,21 @@
         background: rgb(75, 86, 148);
     }
 
+.st-btn-secondary {
+    background: rgb(114, 136, 174);
+    color: rgb(234, 224, 207);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .st-btn-secondary:hover {
+        background: rgb(75, 86, 148, 0.52);
+    }
+
+
 .st-auth-links {
     margin-top: 16px;
     display: flex;

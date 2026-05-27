@@ -1,0 +1,77 @@
+﻿@page
+@model EmailModel
+
+@{
+    ViewData["Title"] = "Email";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<div class="st-auth-wrapper">
+
+    <div class="st-auth-card">
+
+        <div class="st-auth-header">
+            <h1>Email</h1>
+            <p>Manage your account email address</p>
+        </div>
+
+        <partial name="_StatusMessage" for="StatusMessage" />
+
+        <form id="email-form" method="post" class="st-auth-form">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- CURRENT EMAIL -->
+            <div class="st-form-group">
+                <label>Current email</label>
+
+                <div class="st-email-display">
+                    <input asp-for="Email"
+                           class="st-input"
+                           disabled />
+
+                    @if (Model.IsEmailConfirmed)
+                    {
+                        <span class="st-badge success">Verified</span>
+                    }
+                    else
+                    {
+                        <span class="st-badge warning">Not verified</span>
+                    }
+                </div>
+            </div>
+
+            <!-- VERIFY ACTION -->
+            @if (!Model.IsEmailConfirmed)
+            {
+                <button type="submit"
+                        asp-page-handler="SendVerificationEmail"
+                        class="st-btn-secondary w-100">
+                    Resend verification email
+                </button>
+            }
+
+            <!-- NEW EMAIL -->
+            <div class="st-form-group mt-3">
+                <label asp-for="Input.NewEmail"></label>
+                <input asp-for="Input.NewEmail"
+                       class="st-input"
+                       autocomplete="email"
+                       placeholder="Enter new email" />
+
+                <span asp-validation-for="Input.NewEmail" class="text-danger"></span>
+            </div>
+
+            <!-- PRIMARY ACTION -->
+            <button id="change-email-button"
+                    type="submit"
+                    asp-page-handler="ChangeEmail"
+                    class="st-btn-primary w-100">
+                Update email
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

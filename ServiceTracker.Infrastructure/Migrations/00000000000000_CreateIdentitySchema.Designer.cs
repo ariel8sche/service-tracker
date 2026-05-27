@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using ServiceTracker.Web.Data;
+using ServiceTracker.Infrastructure.Data;
 
 namespace ServiceTracker.Web.Data.Migrations
 {

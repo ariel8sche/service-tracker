@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Domain.Entities;
 using ServiceTracker.Domain.Identity;
 
-namespace ServiceTracker.Web.Data
+namespace ServiceTracker.Infrastructure.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
