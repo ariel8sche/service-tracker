@@ -1,22 +1,558 @@
+/* ========================================= 
+                   GLOBAL 
+========================================= */
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 120px;
+}
+
+.btn:focus, 
+.btn:active:focus, 
+.btn-link.nav-link:focus, 
+.form-control:focus, 
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+
+/*
+
+    General
+
+*/
+
+.color-text-deep-forest-green {
+    color: #1A4D2E;
+}
+
+.color-text-chartreuse-yellow {
+    color: #DFFF00 !important;
+}
+
+/*
+
+    Layout
+
+*/
+
+/* --- NAVBAR MODERNA --- */
+.st-navbar {
+    background-color: #1A4D2E !important; /* Verde principal */
+    border-bottom: 2px solid #DFFF00 !important; /* Línea de acento */
+    padding: 0.8rem 1rem;
+}
+
+.st-nav-brand {
+    color: #DFFF00 !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.st-nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    margin: 0 5px;
+}
+
+.st-nav-link:hover {
+    color: #DFFF00 !important;
+    background-color: rgba(223, 255, 0, 0.1);
+}
+
+/* --- CUERPO DE LA PÁGINA --- */
+.st-main-container {
+    min-height: 85vh;
+    padding-top: 2rem;
+    background-color: #f8f9fa; /* Color de fondo suave para que la tarjeta resalte */
+}
+
+/* --- FOOTER ELEGANTE --- */
+.st-footer {
+    background-color: #153a23 !important; /* Un verde un tono más oscuro que el principal */
+    color: rgba(255, 255, 255, 0.6) !important;
+    border-top: 1px solid rgba(223, 255, 0, 0.2) !important;
+    padding: 1.5rem 0;
+}
+
+.st-footer a {
+    color: #DFFF00 !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.st-footer a:hover {
+    text-decoration: underline;
+}
+
+/*
+
+    Home
+
+*/
+
+/* --- HERO SECTION --- */
+.st-hero {
+    background: linear-gradient(135deg, #1A4D2E 0%, #0d291b 100%);
+    color: white;
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid #DFFF00;
+}
+
+.st-hero-title {
+    font-weight: 800;
+    font-size: 2.8rem;
+    color: #DFFF00;
+}
+
+.st-hero-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+/* --- FEATURE CARDS --- */
+.st-feature-card {
+    background: white;
+    border: none;
+    border-radius: 18px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+    .st-feature-card:hover {
+        transform: translateY(-10px);
+        border-bottom: 3px solid #1A4D2E;
+        box-shadow: 0 10px 25px rgba(26, 77, 46, 0.1);
+    }
+
+.st-icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(26, 77, 46, 0.1);
+    color: #1A4D2E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.st-feature-card:hover .st-icon-box {
+    background-color: #DFFF00;
+    color: #1A4D2E;
+}
+
+.st-feature-title {
+    color: #1A4D2E;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.st-feature-text {
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/*
+
+    Form Create Service
+
+*/
+
+/* Contenedor Principal del Formulario */
+.st-card-container {
+    background-color: #1A4D2E !important;
+    border-radius: 20px !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Título Estilizado */
+.st-form-header-green {
+    font-weight: 800;
+    color: #1A4D2E;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding-bottom: 15px;
+}
+
+.st-form-header-yellow {
+    font-weight: 800;
+    color: #DFFF00;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding-bottom: 15px;
+}
+
+/* Inputs Modernos (Efecto Glass) */
+.st-input-dark {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 12px 15px !important;
+    transition: all 0.3s ease-in-out;
+}
+
+.st-input-dark:focus {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: #DFFF00 !important;
+    box-shadow: 0 0 12px rgba(223, 255, 0, 0.2) !important;
+    outline: none;
+}
+
+.st-input-dark::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Etiquetas (Labels) */
+.st-label-highlight {
+    color: #DFFF00 !important;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Botón Principal (El "Llamativo") */
+.st-btn-main {
+    background-color: #DFFF00 !important;
+    color: #1A4D2E !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s transform ease;
+}
+
+.st-btn-main:hover {
+    background-color: #e6ff2e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(223, 255, 0, 0.3);
+}
+
+/* Botón Secundario / Volver */
+.st-btn-back {
+    color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+}
+
+.st-btn-back:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: #ffffff !important;
+}
+
+/* Validación */
+.st-validation-error {
+    font-size: 0.8rem;
+    color: #ff8585 !important;
+    font-weight: 500;
+}
+/*
+
+    Check Box IsPaid
+
+*/
+
+@supports (-webkit-appearance: none) or (-moz-appearance: none) {
+    .checkbox-wrapper-14 input[type=checkbox] {
+        --active: #275EFE;
+        --active-inner: #fff;
+        --focus: 2px rgba(39, 94, 254, .3);
+        --border: #BBC1E1;
+        --border-hover: #275EFE;
+        --background: #fff;
+        --disabled: #F6F8FF;
+        --disabled-inner: #E1E6F9;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        height: 21px;
+        outline: none;
+        display: inline-block;
+        vertical-align: top;
+        position: relative;
+        margin: 0;
+        cursor: pointer;
+        border: 1px solid var(--bc, var(--border));
+        background: var(--b, var(--background));
+        transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+    }
+
+    .checkbox-wrapper-14 input[type=checkbox]:after {
+        content: "";
+        display: block;
+        left: 0;
+        top: 0;
+        position: absolute;
+        transition: transform var(--d-t, 0.3s) var(--d-t-e, ease), opacity var(--d-o, 0.2s);
+    }
+
+    .checkbox-wrapper-14 input[type=checkbox]:checked {
+        --b: var(--active);
+        --bc: var(--active);
+        --d-o: .3s;
+        --d-t: .6s;
+        --d-t-e: cubic-bezier(.2, .85, .32, 1.2);
+    }
+
+    .checkbox-wrapper-14 input[type=checkbox]:disabled {
+        --b: var(--disabled);
+        cursor: not-allowed;
+        opacity: 0.9;
+    }
+
+    .checkbox-wrapper-14 input[type=checkbox]:disabled:checked {
+        --b: var(--disabled-inner);
+        --bc: var(--border);
+    }
+
+    .checkbox-wrapper-14 input[type=checkbox]:disabled + label {
+        cursor: not-allowed;
+    }
+
+.checkbox-wrapper-14 input[type=checkbox]:hover:not(:checked):not(:disabled) {
+    --bc: var(--border-hover);
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:focus {
+    box-shadow: 0 0 0 var(--focus);
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch) {
+    width: 21px;
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch):after {
+    opacity: var(--o, 0);
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch):checked {
+    --o: 1;
+}
+
+.checkbox-wrapper-14 input[type=checkbox] + label {
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch) {
+    border-radius: 7px;
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch):after {
+    width: 5px;
+    height: 9px;
+    border: 2px solid var(--active-inner);
+    border-top: 0;
+    border-left: 0;
+    left: 7px;
+    top: 4px;
+    transform: rotate(var(--r, 20deg));
+}
+
+.checkbox-wrapper-14 input[type=checkbox]:not(.switch):checked {
+    --r: 43deg;
+}
+
+.checkbox-wrapper-14 input[type=checkbox].switch {
+    width: 38px;
+    border-radius: 11px;
+}
+
+.checkbox-wrapper-14 input[type=checkbox].switch:after {
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    background: var(--ab, var(--border));
+    transform: translateX(var(--x, 0));
+}
+
+.checkbox-wrapper-14 input[type=checkbox].switch:checked {
+    --ab: var(--active-inner);
+    --x: 17px;
+}
+
+.checkbox-wrapper-14 input[type=checkbox].switch:disabled:not(:checked):after {
+    opacity: 0.6;
+}
+}
+
+.checkbox-wrapper-14 * {
+    box-sizing: inherit;
+}
+
+.checkbox-wrapper-14 *:before,
+.checkbox-wrapper-14 *:after {
+    box-sizing: inherit;
+}
+
+/* =========================================
+   DATATABLE MODERN STYLE
+========================================= */
+
+/* GENERAL */
+.dataTables_wrapper {
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+/* TABLE */
+table.dataTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: white;
+}
+
+    /* HEADER */
+    table.dataTable thead {
+        background: linear-gradient( 135deg, #198754, #157347 );
+        color: white;
+    }
+
+        table.dataTable thead th {
+            border-bottom: none !important;
+            padding: 16px !important;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+    /* BODY */
+    table.dataTable tbody td {
+        padding: 14px !important;
+        vertical-align: middle;
+        border-color: #f1f3f5;
+    }
+
+    /* ROW HOVER */
+    table.dataTable tbody tr {
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+        table.dataTable tbody tr:hover {
+            background-color: rgba(25, 135, 84, 0.07);
+            transform: scale(1.002);
+        }
+
+/* SEARCH + ENTRIES */
+.dataTables_length,
+.dataTables_filter {
+    margin-bottom: 1rem;
+}
+
+    /* SEARCH LABEL */
+    .dataTables_filter label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    /* SEARCH INPUT */
+    .dataTables_filter input {
+        border-radius: 12px !important;
+        border: 1px solid #ced4da !important;
+        padding: 8px 14px !important;
+        margin-left: 8px !important;
+        transition: all 0.2s ease;
+        background-color: white;
+    }
+
+        /* SEARCH INPUT FOCUS */
+        .dataTables_filter input:focus {
+            border-color: #198754 !important;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2) !important;
+            outline: none !important;
+        }
+
+    /* ENTRIES SELECT */
+    .dataTables_length select {
+        border-radius: 10px !important;
+        border: 1px solid #ced4da !important;
+        padding: 4px 10px !important;
+        margin: 0 6px;
+        transition: 0.2s ease;
+    }
+
+/* PAGINATION */
+.dataTables_wrapper
+.dataTables_paginate {
+    margin-top: 1rem;
+}
+
+    /* PAGINATION BUTTONS */
+    .dataTables_wrapper
+    .dataTables_paginate
+    .paginate_button {
+        border-radius: 10px !important;
+        margin: 0 4px;
+        border: none !important;
+        transition: all 0.2s ease;
+        padding: 6px 14px !important;
+    }
+
+        /* PAGINATION HOVER */
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button:hover {
+            background: #157347 !important;
+            color: white !important;
+        }
+
+        /* ACTIVE PAGE */
+        .dataTables_wrapper
+        .dataTables_paginate
+        .paginate_button.current {
+            background: #198754 !important;
+            color: white !important;
+            font-weight: 600;
+        }
+
+/* INFO TEXT */
+.dataTables_info {
+    margin-top: 1rem;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* EMPTY TABLE */
+.dataTables_empty {
+    padding: 30px !important;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* RESPONSIVE CHILD ROW */
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
+    background-color: #198754 !important;
+    border-radius: 50%;
 }

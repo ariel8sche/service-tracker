@@ -1,0 +1,53 @@
+﻿@model ServiceTracker.Contracts.DTOs.Services.CreateServiceDto
+
+@{
+    ViewData["Title"] = "Crear Servicio";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- st-card-container -->
+            <div class="card st-card-container p-4">
+
+                <h2 class="text-center st-form-header-yellow mb-4">
+                    Create Service
+                </h2>
+
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger bg-transparent border-danger text-danger"></div>
+
+                    <!-- Name -->
+                    <div class="mb-4">
+                        <label asp-for="Name" class="st-label-highlight">Service Name</label>
+                        <input asp-for="Name" class="form-control st-input-dark" placeholder="Ej: Edesur" />
+                        <span asp-validation-for="Name" class="st-validation-error"></span>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="mb-4">
+                        <label asp-for="Image" class="st-label-highlight">Service Logo</label>
+                        <input asp-for="Image" type="file" class="form-control st-input-dark" accept=".jpg,.jpeg,.png" />
+                        <span asp-validation-for="Image" class="st-validation-error"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn st-btn-back px-4">
+                            Back
+                        </a>
+                        <button type="submit" class="btn st-btn-main px-5">
+                            Create Service
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

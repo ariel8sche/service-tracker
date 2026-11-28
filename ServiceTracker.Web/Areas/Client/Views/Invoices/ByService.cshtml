@@ -1,0 +1,222 @@
+﻿@model ServiceTracker.Web.Areas.Client.ViewModels.ServiceInvoicesVM
+@using System.Text.Json
+@{
+    ViewData["Title"] = $"{Model.Service.Name} Invoices";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="st-form-header-green m-0">
+            @Model.Service.Name
+        </h2>
+
+        <a asp-action="Create"
+           class="btn st-btn-main">
+
+            <i class="bi bi-plus-circle-fill"></i>
+            Add Service
+
+        </a>
+
+    </div>
+
+    <br />
+    <br />
+
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+
+        <div class="table-responsive">
+
+            <table id="tblInvoices"
+                   class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Invoice</th>
+                        <th>Proof</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var invoice in Model.Invoices)
+                    {
+                        <tr>
+
+                            <td>
+                                @invoice.Date.ToShortDateString()
+                            </td>
+
+                            <td>
+                                $@invoice.Amount
+                            </td>
+
+                            <td>
+
+                                @if (invoice.IsPaid)
+                                {
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Pending
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a href="@invoice.OriginalFilePath"
+                                   target="_blank"
+                                   class="btn btn-primary btn-sm">
+
+                                    PDF
+
+                                </a>
+
+                            </td>
+
+                            <td>
+
+                                @if (!string.IsNullOrEmpty(invoice.PaymentProofPath))
+                                {
+                                    <a href="@invoice.PaymentProofPath"
+                                       target="_blank"
+                                       class="btn btn-success btn-sm">
+
+                                        Proof
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        No proof
+                                    </span>
+                                }
+
+                            </td>
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2">
+
+                                    <!-- Edit -->
+                                    <a asp-action="Edit"
+                                       asp-route-id="@invoice.Id"
+                                       class="btn btn-info btn-sm text-white">
+
+                                        <i class="bi bi-pencil-fill"></i> Edit
+
+                                    </a>
+
+                                    <!-- Delete -->
+                                    @*                                 <a asp-action="Delete"
+                                   asp-route-id="@invoice.Id"
+                                   class="btn btn-danger btn-sm">
+
+                                    <i class="bi bi-trash-fill"></i> Delete
+
+                                </a> *@
+
+                                    <a onclick="Delete('/Client/Invoices/Delete/@invoice.Id')"
+                                       class="btn btn-danger btn-sm text-white">
+
+                                        <i class="bi bi-trash-fill"></i> Delete
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <br />
+    <br />
+
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+
+        <canvas id="expensesChart"></canvas>
+
+    </div>
+
+    <br />
+
+    <div class="container mb-5">
+
+            <div class="d-flex justify-content-center align-items-center gap-2 mt-3 mb-5">
+
+                <button class="btn btn-outline-primary filter-btn"
+                        data-range="2">
+                    2M
+                </button>
+
+                <button class="btn btn-outline-primary filter-btn"
+                        data-range="3">
+                    3M
+                </button>
+
+                <button class="btn btn-outline-primary filter-btn"
+                        data-range="6">
+                    6M
+                </button>
+
+                <button class="btn btn-outline-primary filter-btn"
+                        data-range="12">
+                    12M
+                </button>
+
+                <button class="btn btn-outline-primary filter-btn"
+                        data-range="all">
+                    ALL
+                </button>
+
+            </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script>
+        const serviceName = '@Model.Service.Name';
+    </script>
+
+    <script>
+
+        const expenseLabels =
+            @Html.Raw(JsonSerializer.Serialize(
+                Model.ServiceExpenses.Select(x => x.Month)));
+
+    </script>
+
+    <script>
+
+        const expenseData =
+            @Html.Raw(JsonSerializer.Serialize(
+                            Model.ServiceExpenses.Select(x => x.TotalAmount)));
+
+    </script>
+
+    <script src="~/js/invoice.js"></script>
+}
