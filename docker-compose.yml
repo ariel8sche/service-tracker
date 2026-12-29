@@ -1,0 +1,17 @@
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: servicetracker-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Tenés que configurar MSSQL_SA_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - servicetracker_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  servicetracker_data:
