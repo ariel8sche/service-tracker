@@ -123,7 +123,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
                 string invoicesFolder = Path.Combine(
                     rootPath,
-                    @"uploads\invoices");
+                    @"uploads/invoices");
 
                 Directory.CreateDirectory(invoicesFolder);
 
@@ -162,7 +162,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
                 {
                     string proofsFolder = Path.Combine(
                         rootPath,
-                        @"uploads\payment-proofs");
+                        @"uploads/payment-proofs");
 
                     Directory.CreateDirectory(proofsFolder);
 
@@ -300,7 +300,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
                     string invoicesFolder = Path.Combine(
                         rootPath,
-                        @"uploads\invoices");
+                        @"uploads/invoices");
 
                     Directory.CreateDirectory(invoicesFolder);
 

@@ -62,7 +62,7 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
                     // Carpeta destino
                     var subidas = Path.Combine(
                         rutaPrincipal,
-                        @"uploads\services");
+                        @"uploads/services");
 
                     // Crear carpeta si no existe
                     Directory.CreateDirectory(subidas);
@@ -145,7 +145,7 @@ namespace ServiceTracker.Web.Areas.Admin.Controllers
                 {
                     string nombreArchivo = Guid.NewGuid().ToString();
 
-                    var subidas = Path.Combine(rutaPrincipal, @"uploads\services");
+                    var subidas = Path.Combine(rutaPrincipal, @"uploads/services");
 
                     Directory.CreateDirectory(subidas);
 
