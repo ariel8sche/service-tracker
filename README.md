@@ -118,4 +118,110 @@ Editar `.env` y establecer una contraseña segura para SQL Server:
 MSSQL_SA_PASSWORD=TuContraseñaSegura
 ```
 
-Este archivo contiene información sensible
+Este archivo contiene información sensible y no debe subirse al repositorio.
+
+### 3. Iniciar SQL Server con Docker
+
+Desde la raíz del proyecto:
+
+```bash
+docker compose up -d
+```
+
+Esto inicia un contenedor de SQL Server 2022 y crea un volumen persistente para almacenar los datos de la base de datos.
+
+Para comprobar su estado:
+
+```bash
+docker compose ps
+```
+
+Para consultar los registros del contenedor:
+
+```bash
+docker compose logs -f sqlserver
+```
+
+### 4. Configurar la cadena de conexión
+
+La aplicación utiliza **User Secrets** para almacenar las cadenas de conexión fuera del repositorio.
+
+Desde la raíz del proyecto, ejecutar:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:ConexionSQL" "Server=localhost,1433;Database=ServiceTrackerDb;User Id=sa;Password=TuContraseñaSegura;TrustServerCertificate=True;" --project ServiceTracker.Web
+```
+
+Reemplazar `TuContraseñaSegura` por la misma contraseña configurada en `.env`.
+
+No subir User Secrets ni cadenas de conexión con credenciales reales a Git.
+
+### 5. Restaurar dependencias
+
+```bash
+dotnet restore
+```
+
+### 6. Aplicar migraciones
+
+Desde la raíz del repositorio:
+
+```bash
+dotnet ef database update --project ServiceTracker.Infrastructure --startup-project ServiceTracker.Web
+```
+
+Este comando aplica las migraciones existentes y crea o actualiza la estructura de la base de datos.
+
+Si no está instalada la herramienta Entity Framework Core CLI:
+
+```bash
+dotnet tool install --global dotnet-ef --version 8.0.27
+```
+
+### 7. Ejecutar la aplicación
+
+```bash
+dotnet run --project ServiceTracker.Web
+```
+
+La aplicación estará disponible en la dirección local indicada por ASP.NET Core al iniciar el proyecto.
+
+## 🐳 Comandos útiles de Docker
+
+Detener los contenedores sin eliminar los datos:
+
+```bash
+docker compose stop
+```
+
+Volver a iniciarlos:
+
+```bash
+docker compose start
+```
+
+Detener y eliminar los contenedores, conservando el volumen:
+
+```bash
+docker compose down
+```
+
+**Importante:** no utilizar `docker compose down -v` si se quieren conservar los datos de la base de datos.
+
+## 🔒 Seguridad y archivos locales
+
+Los siguientes archivos y directorios no deben versionarse:
+
+- `.env`: contiene credenciales locales.
+- User Secrets: contiene configuraciones privadas.
+- `wwwroot/uploads/`: almacena facturas, comprobantes e imágenes cargadas por los usuarios.
+- Archivos locales de bases de datos y backups.
+
+La plantilla `.env.example` sí se incluye en el repositorio para facilitar la configuración inicial.
+
+## 🚧 Próximas funcionalidades
+
+- Extracción automática de información de facturas mediante OCR.
+- Panel de estadísticas y análisis de gastos.
+- Gráficos interactivos con Chart.js.
+- Mejoras en la administración de servicios y usuarios.
