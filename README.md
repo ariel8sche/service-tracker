@@ -156,13 +156,27 @@ Reemplazar `TuContraseñaSegura` por la misma contraseña configurada en `.env`.
 
 No subir User Secrets ni cadenas de conexión con credenciales reales a Git.
 
-### 5. Restaurar dependencias
+### 5. Configurar la lectura automática de facturas (opcional)
+
+Al elegir el PDF de una factura, la aplicación extrae su texto y se lo envía a la API de Gemini, que devuelve el monto y el vencimiento para completar el formulario. El usuario los revisa antes de guardar.
+
+Crear una clave en [Google AI Studio](https://aistudio.google.com/apikey) y guardarla en User Secrets:
+
+```bash
+dotnet user-secrets set "Gemini:ApiKey" "TuClaveDeGemini" --project ServiceTracker.Web
+```
+
+Sin la clave, la aplicación funciona igual y los datos se cargan a mano. El modelo se puede cambiar en `Gemini:Model`, dentro de `appsettings.json`.
+
+**Privacidad:** el texto completo de la factura se envía a Google. En el plan gratuito de Gemini, Google puede usar ese contenido para mejorar sus productos; en el plan pago, no. Los PDF escaneados como imagen no tienen texto y todavía no se pueden leer.
+
+### 6. Restaurar dependencias
 
 ```bash
 dotnet restore
 ```
 
-### 6. Aplicar migraciones
+### 7. Aplicar migraciones
 
 Desde la raíz del repositorio:
 
@@ -178,7 +192,7 @@ Si no está instalada la herramienta Entity Framework Core CLI:
 dotnet tool install --global dotnet-ef --version 8.0.27
 ```
 
-### 7. Ejecutar la aplicación
+### 8. Ejecutar la aplicación
 
 ```bash
 dotnet run --project ServiceTracker.Web
@@ -221,7 +235,8 @@ La plantilla `.env.example` sí se incluye en el repositorio para facilitar la c
 
 ## 🚧 Próximas funcionalidades
 
-- Extracción automática de información de facturas mediante OCR.
+- Lectura de facturas escaneadas mediante OCR.
+- Extracción del consumo de cada factura.
 - Panel de estadísticas y análisis de gastos.
 - Gráficos interactivos con Chart.js.
 - Mejoras en la administración de servicios y usuarios.

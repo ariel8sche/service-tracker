@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ServiceTracker.Application\ServiceTracker.Application.csproj" />
     <ProjectReference Include="..\ServiceTracker.Domain\ServiceTracker.Domain.csproj" />
+    <ProjectReference Include="..\ServiceTracker.Infrastructure\ServiceTracker.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

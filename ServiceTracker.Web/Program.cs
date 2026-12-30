@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Identity;
+using ServiceTracker.Infrastructure.InvoiceExtraction;
 using ServiceTracker.Infrastructure.Services;
 using ServiceTracker.Web.Data;
 
@@ -21,6 +22,14 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IServiceService, ServiceService>();
 builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.Configure<GeminiOptions>(
+    builder.Configuration.GetSection(GeminiOptions.SectionName));
+builder.Services.AddSingleton<IPdfTextExtractor, PdfTextExtractor>();
+builder.Services.AddScoped<IInvoiceExtractionService, InvoiceExtractionService>();
+builder.Services.AddHttpClient<IInvoiceDataExtractor, GeminiInvoiceDataExtractor>(client =>
+        client.Timeout = TimeSpan.FromSeconds(30))
+    .RedactLoggedHeaders(["x-goog-api-key"]);
 
 var app = builder.Build();
 
