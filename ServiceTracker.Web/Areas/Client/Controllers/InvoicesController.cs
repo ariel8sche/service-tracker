@@ -503,6 +503,9 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
 
             vm.ServiceExpenses = await _invoiceService
                 .GetServiceMonthlyExpensesAsync(userId, vm.Service.Id);
+
+            vm.ServiceStatistics = await _invoiceService
+                .GetServiceStatisticsAsync(userId!, vm.Service.Id);
         }
     }
 }

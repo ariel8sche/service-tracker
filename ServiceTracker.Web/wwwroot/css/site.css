@@ -581,3 +581,57 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
     color: inherit;
     font-weight: 600;
 }
+
+/* Estadisticas de cada servicio */
+.st-stat-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.25rem 1.5rem;
+    height: 100%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.st-stat-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5c636a;
+    margin-bottom: 0.5rem;
+}
+
+.st-stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1A4D2E;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.st-stat-subtext {
+    font-size: 0.9rem;
+    color: #5c636a;
+    margin: 0.25rem 0 0;
+}
+
+.st-change-up {
+    color: #b02a37;
+}
+
+.st-change-down {
+    color: #146c43;
+}
+
+.st-stat-months {
+    max-height: 24rem;
+    overflow-y: auto;
+}
+
+.st-stat-months th,
+.st-stat-months td {
+    font-variant-numeric: tabular-nums;
+}
+
+.st-stat-months thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+}
