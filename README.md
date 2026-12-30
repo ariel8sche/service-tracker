@@ -158,7 +158,7 @@ No subir User Secrets ni cadenas de conexión con credenciales reales a Git.
 
 ### 5. Configurar la lectura automática de facturas (opcional)
 
-Al elegir el PDF de una factura, la aplicación extrae su texto y se lo envía a la API de Gemini, que devuelve el monto y el vencimiento para completar el formulario. El usuario los revisa antes de guardar.
+La carga de una factura tiene tres pasos: subir el PDF, esperar la lectura y revisar los datos. La aplicación extrae el texto del PDF y se lo envía a la API de Gemini, que devuelve el monto y el vencimiento. El usuario los puede corregir antes de guardar.
 
 Crear una clave en [Google AI Studio](https://aistudio.google.com/apikey) y guardarla en User Secrets:
 
@@ -166,7 +166,7 @@ Crear una clave en [Google AI Studio](https://aistudio.google.com/apikey) y guar
 dotnet user-secrets set "Gemini:ApiKey" "TuClaveDeGemini" --project ServiceTracker.Web
 ```
 
-Sin la clave, la aplicación funciona igual y los datos se cargan a mano. El modelo se puede cambiar en `Gemini:Model`, dentro de `appsettings.json`.
+Sin la clave, la aplicación funciona igual y los datos se cargan a mano. El modelo se puede cambiar en `Gemini:Model`, dentro de `appsettings.json`. Si está saturado, la aplicación reintenta y luego usa `Gemini:FallbackModel`. Los errores de Gemini quedan en el registro de la aplicación.
 
 **Privacidad:** el texto completo de la factura se envía a Google. En el plan gratuito de Gemini, Google puede usar ese contenido para mejorar sus productos; en el plan pago, no. Los PDF escaneados como imagen no tienen texto y todavía no se pueden leer.
 

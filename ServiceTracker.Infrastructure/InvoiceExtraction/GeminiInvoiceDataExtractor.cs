@@ -15,6 +15,8 @@ namespace ServiceTracker.Infrastructure.InvoiceExtraction
         private const string UnavailableMessage =
             "The invoice could not be read automatically right now.";
 
+        private const string InvalidKeyMessage = "Gemini rejected the API key.";
+
         private const string Instructions = """
             You extract data from the text of a utility or service invoice, usually written in Spanish.
             The text comes from a PDF, so its layout may be broken.
@@ -62,39 +64,19 @@ namespace ServiceTracker.Infrastructure.InvoiceExtraction
             if (string.IsNullOrWhiteSpace(_options.ApiKey))
             {
                 _logger.LogWarning("Gemini:ApiKey is not configured.");
-                throw new InvoiceExtractionException("Automatic invoice reading is not configured.");
+                throw new InvoiceExtractionException("Automatic reading is not configured: the Gemini API key is missing.");
             }
 
-            using var request = new HttpRequestMessage(
-                HttpMethod.Post,
-                $"{_options.BaseUrl.TrimEnd('/')}/models/{_options.Model}:generateContent");
-
-            request.Headers.Add("x-goog-api-key", _options.ApiKey);
-            request.Content = JsonContent.Create(new
-            {
-                systemInstruction = new { parts = new[] { new { text = Instructions } } },
-                contents = new[] { new { role = "user", parts = new[] { new { text = invoiceText } } } },
-                generationConfig = new
-                {
-                    responseMimeType = "application/json",
-                    responseJsonSchema = ResponseSchema
-                }
-            });
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(_options.TotalTimeout);
 
             try
             {
-                using var response = await _httpClient.SendAsync(request, cancellationToken);
-                var body = await response.Content.ReadAsStringAsync(cancellationToken);
+                using var response = await SendWithRetriesAsync(invoiceText, timeout.Token);
+                var body = await response.Content.ReadAsStringAsync(timeout.Token);
 
                 if (!response.IsSuccessStatusCode)
-                {
-                    _logger.LogError("Gemini returned {StatusCode}: {Body}", (int)response.StatusCode, body);
-
-                    throw new InvoiceExtractionException(
-                        response.StatusCode == HttpStatusCode.TooManyRequests
-                            ? "The automatic reading limit was reached. Try again later."
-                            : UnavailableMessage);
-                }
+                    throw new InvoiceExtractionException(GetErrorMessage(response.StatusCode, body));
 
                 return ParseInvoice(ReadModelText(body));
             }
@@ -106,6 +88,79 @@ namespace ServiceTracker.Infrastructure.InvoiceExtraction
                 throw new InvoiceExtractionException(UnavailableMessage, ex);
             }
         }
+
+        // Gemini responde 503 con frecuencia cuando hay mucha demanda, y suele resolverse enseguida.
+        private async Task<HttpResponseMessage> SendWithRetriesAsync(
+            string invoiceText,
+            CancellationToken cancellationToken)
+        {
+            string[] models = [_options.Model, _options.Model, _options.FallbackModel, _options.FallbackModel];
+            var delay = _options.RetryDelay;
+
+            for (var attempt = 0; ; attempt++)
+            {
+                var response = await SendAsync(models[attempt], invoiceText, cancellationToken);
+
+                if (response.IsSuccessStatusCode)
+                    return response;
+
+                var isLastAttempt = attempt == models.Length - 1;
+                var willRetry = (int)response.StatusCode >= 500 && !isLastAttempt;
+                var body = await response.Content.ReadAsStringAsync(cancellationToken);
+
+                _logger.Log(
+                    willRetry ? LogLevel.Warning : LogLevel.Error,
+                    "Gemini returned {StatusCode} for model {Model} (attempt {Attempt}): {Body}",
+                    (int)response.StatusCode,
+                    models[attempt],
+                    attempt + 1,
+                    body.Replace(_options.ApiKey.Trim(), "***"));
+
+                if (!willRetry)
+                    return response;
+
+                response.Dispose();
+                await Task.Delay(delay, cancellationToken);
+                delay *= 2;
+            }
+        }
+
+        private async Task<HttpResponseMessage> SendAsync(
+            string model,
+            string invoiceText,
+            CancellationToken cancellationToken)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Post,
+                $"{_options.BaseUrl.TrimEnd('/')}/models/{model}:generateContent");
+
+            // Trim: es fácil copiar la clave con un espacio o un salto de línea.
+            request.Headers.TryAddWithoutValidation("x-goog-api-key", _options.ApiKey.Trim());
+            request.Content = JsonContent.Create(new
+            {
+                systemInstruction = new { parts = new[] { new { text = Instructions } } },
+                contents = new[] { new { role = "user", parts = new[] { new { text = invoiceText } } } },
+                generationConfig = new
+                {
+                    responseMimeType = "application/json",
+                    responseJsonSchema = ResponseSchema
+                },
+                // Que Google no guarde la factura en los registros del proyecto.
+                store = false
+            });
+
+            return await _httpClient.SendAsync(request, cancellationToken);
+        }
+
+        private static string GetErrorMessage(HttpStatusCode status, string body) => status switch
+        {
+            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => InvalidKeyMessage,
+            HttpStatusCode.BadRequest when body.Contains("API_KEY_INVALID") => InvalidKeyMessage,
+            HttpStatusCode.NotFound => "The configured Gemini model is not available.",
+            HttpStatusCode.TooManyRequests => "The Gemini usage limit was reached. Try again later.",
+            HttpStatusCode.ServiceUnavailable => "Gemini is overloaded. Try again in a few minutes.",
+            _ => UnavailableMessage
+        };
 
         private static string ReadModelText(string body)
         {

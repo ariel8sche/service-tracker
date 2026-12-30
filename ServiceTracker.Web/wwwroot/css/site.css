@@ -556,3 +556,28 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before {
     background-color: #198754 !important;
     border-radius: 50%;
 }
+
+
+/* Pasos de la carga de facturas */
+.invoice-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0;
+    margin-bottom: 1.5rem;
+    list-style: none;
+}
+
+.invoice-steps li {
+    flex: 1;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid #dee2e6;
+    color: #6c757d;
+    text-align: center;
+}
+
+.invoice-steps li.active {
+    border-color: #198754;
+    color: inherit;
+    font-weight: 600;
+}

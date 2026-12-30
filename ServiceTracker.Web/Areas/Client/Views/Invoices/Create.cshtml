@@ -2,6 +2,10 @@
 
 @{
     ViewData["Title"] = "Create Invoice";
+
+    // Si el servidor devuelve errores, se muestra directamente el paso de revisión.
+    // El navegador no conserva el archivo, así que hay que volver a elegirlo.
+    var hasErrors = !ViewData.ModelState.IsValid;
 }
 
 <div class="container mt-4 mb-5">
@@ -21,9 +25,122 @@
                         </h2>
                     </div>
 
+                    <!-- Steps -->
+                    <ol class="invoice-steps">
+                        <li data-step-label="upload">1. Upload PDF</li>
+                        <li data-step-label="processing">2. Processing</li>
+                        <li data-step-label="review">3. Review data</li>
+                    </ol>
+
                     <form asp-action="Create"
+                          id="createInvoiceForm"
+                          data-extract-url="@Url.Action("Extract", "InvoiceExtraction")"
+                          data-has-errors="@(hasErrors ? "true" : "false")"
                           method="post"
                           enctype="multipart/form-data">
+
+                        <!-- STEP 1: UPLOAD -->
+                        <div id="uploadStep" class="mb-4">
+
+                            <label for="originalInvoiceInput"
+                                   class="form-label">
+                                Original Invoice PDF
+                            </label>
+
+                            <input type="file"
+                                   id="originalInvoiceInput"
+                                   name="OriginalInvoiceFile"
+                                   class="form-control"
+                                   accept=".pdf"
+                                   required
+                                   data-msg-required="Select the invoice PDF." />
+
+                            <div class="form-text">
+                                @if (hasErrors)
+                                {
+                                    <text>Select the PDF again. Your data below was kept.</text>
+                                }
+                                else
+                                {
+                                    <text>The amount and due date will be read from the PDF.</text>
+                                }
+                            </div>
+
+                            <div id="uploadError"
+                                 class="text-danger mt-2"
+                                 role="alert">
+                            </div>
+
+                            <a asp-action="Index"
+                               id="uploadBack"
+                               class="btn btn-secondary mt-4 @(hasErrors ? "d-none" : "")">
+
+                                Back
+
+                            </a>
+
+                        </div>
+
+                        <!-- STEP 2: PROCESSING -->
+                        <div id="processingStep"
+                             class="text-center py-5 d-none"
+                             role="status">
+
+                            <div class="spinner-border text-success mb-3"
+                                 aria-hidden="true">
+                            </div>
+
+                            <p class="fw-semibold mb-1">Reading your invoice...</p>
+
+                            <p class="text-muted">This may take a few seconds.</p>
+
+                            <button type="button"
+                                    id="skipExtraction"
+                                    class="btn btn-link">
+
+                                Fill in the data manually
+
+                            </button>
+
+                        </div>
+
+                        <!-- STEP 3: REVIEW -->
+                        <div id="reviewStep" class="@(hasErrors ? "" : "d-none")">
+
+                        <div id="extractionStatus"
+                             class="alert d-none"
+                             role="status">
+
+                            <span id="extractionMessage"></span>
+
+                            <button type="button"
+                                    id="retryExtraction"
+                                    class="btn btn-link alert-link p-0 align-baseline">
+
+                                Try again
+
+                            </button>
+
+                        </div>
+
+                        <div id="selectedFile"
+                             class="d-flex justify-content-between align-items-center mb-3 d-none">
+
+                            <a id="selectedFileLink"
+                               class="text-truncate"
+                               target="_blank"
+                               title="Open the PDF to compare the data">
+                            </a>
+
+                            <button type="button"
+                                    id="changeFile"
+                                    class="btn btn-link flex-shrink-0">
+
+                                Change PDF
+
+                            </button>
+
+                        </div>
 
                         <!-- Validation Summary -->
                         <div asp-validation-summary="ModelOnly"
@@ -77,6 +194,7 @@
 
                             <label asp-for="Invoice.Date"
                                    class="form-label">
+                                Due Date
                             </label>
 
                             <input asp-for="Invoice.Date"
@@ -86,26 +204,6 @@
                             <span asp-validation-for="Invoice.Date"
                                   class="text-danger">
                             </span>
-
-                        </div>
-
-                        <!-- Original Invoice -->
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Original Invoice PDF
-                            </label>
-
-                            <input type="file"
-                                   name="OriginalInvoiceFile"
-                                   class="form-control"
-                                   accept=".pdf" />
-
-                            <div id="invoiceExtractionStatus"
-                                 class="form-text"
-                                 role="status"
-                                 data-url="@Url.Action("Extract", "InvoiceExtraction")">
-                            </div>
 
                         </div>
 
@@ -156,6 +254,8 @@
                                 Create Invoice
 
                             </button>
+
+                        </div>
 
                         </div>
 

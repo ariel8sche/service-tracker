@@ -1,57 +1,99 @@
-// Al elegir el PDF de la factura, completa el monto y el vencimiento
-// para que el usuario los revise antes de guardar.
+// Carga de una factura en tres pasos: subir el PDF, esperar la lectura
+// y revisar los datos antes de guardar.
 document.addEventListener("DOMContentLoaded", function () {
 
-    const fileInput = document.querySelector("input[name='OriginalInvoiceFile']");
-    const status = document.getElementById("invoiceExtractionStatus");
+    const form = document.getElementById("createInvoiceForm");
 
-    if (!fileInput || !status) {
+    if (!form) {
         return;
     }
 
-    const form = fileInput.form;
+    const steps = {
+        upload: document.getElementById("uploadStep"),
+        processing: document.getElementById("processingStep"),
+        review: document.getElementById("reviewStep")
+    };
+
+    const fileInput = document.getElementById("originalInvoiceInput");
+    const uploadError = document.getElementById("uploadError");
+    const status = document.getElementById("extractionStatus");
+    const statusMessage = document.getElementById("extractionMessage");
+    const retryButton = document.getElementById("retryExtraction");
+    const selectedFile = document.getElementById("selectedFile");
+    const selectedFileLink = document.getElementById("selectedFileLink");
     const amountInput = form.elements["Invoice.Amount"];
     const dateInput = form.elements["Invoice.Date"];
 
+    // Después de un error del servidor los datos ya están cargados: solo falta el archivo.
+    const isRetry = form.dataset.hasErrors === "true";
+
     let currentRequest = null;
+    let fileUrl = null;
 
-    function showStatus(message, cssClass) {
-        status.textContent = message;
-        status.className = "form-text " + cssClass;
+    function markStep(name) {
+        document.querySelectorAll("[data-step-label]").forEach(function (label) {
+            const isCurrent = label.dataset.stepLabel === name;
+            label.classList.toggle("active", isCurrent);
+            label.toggleAttribute("aria-current", isCurrent);
+        });
     }
 
-    // No pisa lo que el usuario haya escrito, solo lo completado por una lectura anterior.
-    // Devuelve false si dejó un valor del usuario distinto al de la factura.
-    function fill(input, value) {
-        if (input.value && input.value !== input.dataset.extractedValue) {
-            return !value || input.value === value;
-        }
+    function showStep(name) {
+        Object.entries(steps).forEach(function ([key, element]) {
+            element.classList.toggle("d-none", key !== name);
+        });
 
-        input.value = value ?? "";
-        input.dataset.extractedValue = input.value;
-
-        // Quita el error de "campo obligatorio" que haya quedado de un intento anterior.
-        if (input.value) {
-            $(input).valid();
-        }
-
-        return true;
+        markStep(name);
     }
 
-    fileInput.addEventListener("change", async function () {
+    function setFields(amount, date) {
+        amountInput.value = amount ?? "";
+        dateInput.value = date ?? "";
+    }
 
-        currentRequest?.abort();
-
+    function showReview(message, cssClass, canRetry = false) {
         const file = fileInput.files[0];
 
-        fill(amountInput, null);
-        fill(dateInput, null);
+        URL.revokeObjectURL(fileUrl);
+        fileUrl = URL.createObjectURL(file);
+        selectedFileLink.href = fileUrl;
+        selectedFileLink.textContent = file.name;
+        selectedFile.classList.remove("d-none");
 
-        if (!file) {
-            showStatus("", "");
-            return;
+        statusMessage.textContent = message;
+        retryButton.classList.toggle("d-none", !canRetry);
+        status.className = "alert " + cssClass;
+
+        showStep("review");
+    }
+
+    function backToUpload(message) {
+        fileInput.value = "";
+        uploadError.textContent = message;
+        showStep("upload");
+    }
+
+    function showResult(result) {
+        setFields(result.amount?.toFixed(2), result.dueDate);
+
+        const missing = [];
+        if (result.amount == null) missing.push("amount");
+        if (result.dueDate == null) missing.push("due date");
+
+        if (missing.length === 0) {
+            showReview("Check that the data is correct before saving.", "alert-success");
+        } else if (missing.length === 1) {
+            showReview(
+                "Could not find the " + missing[0] + ". Fill it in manually.",
+                "alert-warning");
+        } else {
+            showReview(
+                "Could not find the amount or due date. The PDF may be a scanned image. Fill them in manually.",
+                "alert-warning");
         }
+    }
 
+    async function extract(file) {
         const request = new AbortController();
         currentRequest = request;
 
@@ -61,64 +103,62 @@ document.addEventListener("DOMContentLoaded", function () {
             "__RequestVerificationToken",
             form.elements["__RequestVerificationToken"].value);
 
-        showStatus("Reading invoice...", "text-muted");
+        uploadError.textContent = "";
+        setFields();
+        showStep("processing");
+
+        let response = null;
+        let result = null;
 
         try {
-            const response = await fetch(status.dataset.url, {
+            response = await fetch(form.dataset.extractUrl, {
                 method: "POST",
                 body: data,
                 signal: request.signal
             });
-
-            const isJson = response.headers
-                .get("content-type")?.includes("application/json");
-
-            const result = isJson ? await response.json() : {};
-
-            if (request.signal.aborted) {
-                return;
-            }
-
-            if (!response.ok || !isJson) {
-                showStatus(
-                    (result.message ?? "The invoice could not be read.")
-                    + " Fill in the amount and date manually.",
-                    "text-danger");
-                return;
-            }
-
-            const amount = result.amount?.toFixed(2);
-            const different = [];
-            if (!fill(amountInput, amount)) different.push("amount " + amount);
-            if (!fill(dateInput, result.dueDate)) different.push("due date " + result.dueDate);
-
-            const missing = [];
-            if (result.amount == null) missing.push("amount");
-            if (result.dueDate == null) missing.push("due date");
-
-            if (missing.length === 2) {
-                showStatus(
-                    "Could not find the amount or due date. The PDF may be a scanned image. Fill them in manually.",
-                    "text-danger");
-            } else if (missing.length > 0) {
-                showStatus(
-                    "Could not find: " + missing.join(", ") + ". Fill it in manually.",
-                    "text-danger");
-            } else if (different.length > 0) {
-                showStatus(
-                    "Your values were kept, but the invoice shows: " + different.join(", ") + ".",
-                    "text-danger");
-            } else {
-                showStatus(
-                    "Amount and due date read from the invoice. Review them before saving.",
-                    "text-success");
-            }
+            result = await response.json();
         } catch (error) {
-            if (!request.signal.aborted) {
-                showStatus(
-                    "The invoice could not be read. Fill in the amount and date manually.",
-                    "text-danger");
-            }
+            // Sin conexión o respuesta que no es JSON: result queda en null.
+        }
+
+        if (request.signal.aborted) {
+            return;
+        }
+
+        if (response?.ok && result) {
+            showResult(result);
+        } else if (response?.status === 400 && result?.message) {
+            // El archivo no sirve: hay que elegir otro.
+            backToUpload(result.message);
+        } else {
+            showReview(
+                (result?.message ?? "The invoice could not be read.")
+                + " Fill in the amount and due date manually.",
+                "alert-warning",
+                true);
+        }
+    }
+
+    fileInput.addEventListener("change", function () {
+        const file = fileInput.files[0];
+
+        if (file && !isRetry) {
+            extract(file);
         }
     });
+
+    document.getElementById("skipExtraction").addEventListener("click", function () {
+        currentRequest?.abort();
+        showReview("Fill in the amount and due date.", "alert-info");
+    });
+
+    retryButton.addEventListener("click", function () {
+        extract(fileInput.files[0]);
+    });
+
+    document.getElementById("changeFile").addEventListener("click", function () {
+        backToUpload("");
+    });
+
+    markStep(isRetry ? "review" : "upload");
 });
