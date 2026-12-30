@@ -13,8 +13,10 @@ namespace ServiceTracker.Contracts.DTOs.Invoices
         [Required]
         public int ServiceId { get; set; }
 
+        [Required(ErrorMessage = "Enter the amount.")]
         public decimal? Amount { get; set; }
 
+        [Required(ErrorMessage = "Enter the due date.")]
         public DateTime? Date { get; set; }
 
         public bool IsPaid { get; set; }

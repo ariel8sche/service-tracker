@@ -25,7 +25,7 @@ namespace ServiceTracker.Infrastructure.InvoiceExtraction
 
             if (string.IsNullOrWhiteSpace(text))
                 throw new InvoiceExtractionException(
-                    "This PDF has no readable text. It may be a scanned image.");
+                    "This PDF is a scanned image, so its text cannot be read.");
 
             return await _invoiceDataExtractor.ExtractAsync(text, cancellationToken);
         }

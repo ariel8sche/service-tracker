@@ -29,6 +29,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         input.value = value ?? "";
         input.dataset.extractedValue = input.value;
+
+        // Quita el error de "campo obligatorio" que haya quedado de un intento anterior.
+        if (input.value) {
+            $(input).valid();
+        }
+
         return true;
     }
 
@@ -41,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fill(amountInput, null);
         fill(dateInput, null);
 
-        if (!file || !file.name.toLowerCase().endsWith(".pdf")) {
+        if (!file) {
             showStatus("", "");
             return;
         }
@@ -90,7 +96,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (result.amount == null) missing.push("amount");
             if (result.dueDate == null) missing.push("due date");
 
-            if (missing.length > 0) {
+            if (missing.length === 2) {
+                showStatus(
+                    "Could not find the amount or due date. The PDF may be a scanned image. Fill them in manually.",
+                    "text-danger");
+            } else if (missing.length > 0) {
                 showStatus(
                     "Could not find: " + missing.join(", ") + ". Fill it in manually.",
                     "text-danger");

@@ -34,7 +34,7 @@ namespace ServiceTracker.Web.Areas.Client.Controllers
             var pdf = stream.ToArray();
 
             if (!pdf.AsSpan().StartsWith("%PDF-"u8))
-                return BadRequest(new { message = "The file is not a PDF." });
+                return BadRequest(new { message = "This file is an image or another format, not a PDF." });
 
             try
             {
