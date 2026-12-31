@@ -3,6 +3,7 @@ using ServiceTracker.Contracts.DTOs.Invoices;
 using ServiceTracker.Contracts.DTOs.InvoiceServiceCard;
 using ServiceTracker.Contracts.DTOs.MonthlyExpenses;
 using ServiceTracker.Contracts.DTOs.Services;
+using ServiceTracker.Contracts.DTOs.ServiceStatistics;
 using ServiceTracker.Contracts.Interfaces;
 using ServiceTracker.Domain.Entities;
 using ServiceTracker.Web.Data;
@@ -283,6 +284,16 @@ namespace ServiceTracker.Infrastructure.Services
                     TotalAmount = g.Amount
                 })
                 .ToListAsync();
+        }
+
+        // =========================
+        // GET SERVICE STATISTICS
+        // =========================
+        public async Task<ServiceStatisticsDto> GetServiceStatisticsAsync(string userId, int serviceId)
+        {
+            var invoices = await GetByServiceAsync(serviceId, userId);
+
+            return ServiceStatisticsCalculator.Calculate(invoices);
         }
     }
 }

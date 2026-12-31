@@ -36,7 +36,13 @@ function Delete(url) {
 
                         toastr.success("Invoice deleted successfully.");
 
-                        dataTable.ajax.reload();
+                        // La tabla, el gráfico y las estadísticas se arman en el servidor
+                        if (data.redirectUrl) {
+                            window.location.href = data.redirectUrl;
+                        }
+                        else {
+                            window.location.reload();
+                        }
                     }
                     else {
 

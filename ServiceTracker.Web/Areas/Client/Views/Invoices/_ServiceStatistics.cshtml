@@ -1,0 +1,144 @@
+@using ServiceTracker.Contracts.DTOs.ServiceStatistics
+@model ServiceStatisticsDto
+@functions {
+    static string Money(decimal value) =>
+        (value < 0 ? "-$" : "$") + Math.Abs(value).ToString("N2");
+
+    static string SignedMoney(decimal value) =>
+        (value > 0 ? "+" : "") + Money(value);
+
+    static string SignedPercentage(decimal? value) =>
+        value is null ? "N/A" : (value > 0 ? "+" : "") + value.Value.ToString("0.0") + "%";
+
+    static string Month(DateTime value) => value.ToString("MMM yyyy");
+
+    // Gastar más se muestra en rojo y gastar menos en verde
+    static string ChangeClass(decimal amount) =>
+        amount > 0 ? "st-change-up" : amount < 0 ? "st-change-down" : "";
+
+    static string ChangeIcon(decimal amount) =>
+        amount > 0 ? "bi-arrow-up-right" : amount < 0 ? "bi-arrow-down-right" : "bi-dash";
+}
+
+@if (Model.InvoiceCount > 0)
+{
+    var changes = new[]
+    {
+        (Title: "Change vs previous month", Change: Model.MonthlyChange,
+         Empty: "You need invoices from at least two months."),
+        (Title: "Change vs last year", Change: Model.YearlyChange,
+         Empty: $"No invoices from {Month(Model.Months[^1].Month.AddYears(-1))}.")
+    };
+
+    <section class="mb-5" aria-labelledby="statisticsTitle">
+
+        <h3 id="statisticsTitle" class="h4 color-text-deep-forest-green fw-bold mb-3">
+            Statistics
+        </h3>
+
+        <div class="row g-3">
+
+            @foreach (var (title, change, empty) in changes)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <div class="st-stat-card">
+                        <h4 class="st-stat-title">@title</h4>
+
+                        @if (change is null)
+                        {
+                            <p class="st-stat-value">&ndash;</p>
+                            <p class="st-stat-subtext">@empty</p>
+                        }
+                        else
+                        {
+                            <p class="st-stat-value @ChangeClass(change.Amount)">
+                                <i class="bi @ChangeIcon(change.Amount)" aria-hidden="true"></i>
+                                @SignedPercentage(change.Percentage)
+                            </p>
+                            <p class="st-stat-subtext">
+                                <strong>@SignedMoney(change.Amount)</strong>
+                                &middot; @Month(change.FromMonth) to @Month(change.ToMonth)
+                            </p>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="st-stat-card">
+                    <h4 class="st-stat-title">Monthly average</h4>
+                    <p class="st-stat-value">@Money(Model.AverageExpense)</p>
+                    <p class="st-stat-subtext">Months with invoices: @Model.Months.Count</p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="st-stat-card">
+                    <h4 class="st-stat-title">Highest month</h4>
+                    <p class="st-stat-value">@Money(Model.HighestExpense!.TotalAmount)</p>
+                    <p class="st-stat-subtext">@Month(Model.HighestExpense.Month)</p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="st-stat-card">
+                    <h4 class="st-stat-title">Lowest month</h4>
+                    <p class="st-stat-value">@Money(Model.LowestExpense!.TotalAmount)</p>
+                    <p class="st-stat-subtext">@Month(Model.LowestExpense.Month)</p>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+                <div class="st-stat-card">
+                    <h4 class="st-stat-title">Total spent</h4>
+                    <p class="st-stat-value">@Money(Model.TotalSpent)</p>
+                    <p class="st-stat-subtext">
+                        Invoices: @Model.InvoiceCount &middot; Pending: @Money(Model.PendingAmount)
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="st-stat-card h-auto mt-3">
+
+            <h4 class="st-stat-title">Month by month</h4>
+
+            <div class="st-stat-months" tabindex="0" role="region" aria-label="Month by month">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Month</th>
+                            <th scope="col" class="text-end">Total</th>
+                            <th scope="col" class="text-end">Change ($)</th>
+                            <th scope="col" class="text-end">Change (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var month in Model.Months.Reverse())
+                        {
+                            var css = ChangeClass(month.Change?.Amount ?? 0);
+
+                            <tr>
+                                <td>@Month(month.Month)</td>
+                                <td class="text-end">@Money(month.TotalAmount)</td>
+                                @if (month.Change is null)
+                                {
+                                    <td class="text-end">&ndash;</td>
+                                    <td class="text-end">&ndash;</td>
+                                }
+                                else
+                                {
+                                    <td class="text-end"><span class="@css">@SignedMoney(month.Change.Amount)</span></td>
+                                    <td class="text-end"><span class="@css">@SignedPercentage(month.Change.Percentage)</span></td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+}
