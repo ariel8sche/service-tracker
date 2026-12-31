@@ -15,24 +15,31 @@ El objetivo es ofrecer una herramienta sencilla para administrar servicios, regi
 - Gestión de facturas propias.
 - Edición y eliminación de facturas.
 - Subida de facturas y comprobantes de pago.
-- Control de acceso según roles.
+- Edición del perfil y cambio de contraseña.
 
 ### 🧾 Facturas
 - Asociación de facturas a servicios específicos.
-- Registro de importes y períodos.
+- Lectura automática del monto y el vencimiento a partir del PDF, con Gemini (opcional).
+- Revisión y corrección de los datos antes de guardar.
 - Seguimiento del estado de pago.
 - Adjuntar comprobantes de pago.
-- Historial de facturas.
+- Historial de facturas por servicio.
 
 ### 🛠️ Administración
-- Gestión de servicios disponibles.
-- Administración de usuarios.
+- Alta, edición, activación y desactivación de servicios.
+- Activación y desactivación de usuarios.
 - Control de acceso mediante roles.
 
-### 📈 Analytics (en desarrollo)
-- Evolución de gastos por período.
-- Comparación de gastos entre servicios.
-- Visualización de estadísticas mediante gráficos.
+### 📈 Estadísticas por servicio
+
+La página de cada servicio muestra, a partir de las facturas del usuario:
+
+- Variación del último mes con facturas respecto del anterior con facturas, en pesos y en porcentaje.
+- Variación respecto del mismo mes del año anterior.
+- Promedio mensual y meses de mayor y menor gasto.
+- Total gastado y monto pendiente de pago.
+- Tabla mes a mes con la variación de cada uno.
+- Gráfico de evolución de gastos con filtros de 2, 3, 6 y 12 facturas, o todas.
 
 ## 🏗️ Arquitectura
 
@@ -42,13 +49,15 @@ El proyecto sigue una arquitectura en capas para separar responsabilidades y fac
 ServiceTracker/
 │
 ├── ServiceTracker.Web/             → Presentación (ASP.NET Core MVC)
-├── ServiceTracker.Application/     → Lógica de aplicación
-├── ServiceTracker.Domain/          → Entidades y reglas del dominio
-├── ServiceTracker.Infrastructure/ → Acceso a datos e infraestructura
-├── ServiceTracker.Contracts/       → DTOs y contratos
+├── ServiceTracker.Application/     → Capa de aplicación (reservada, todavía sin código)
+├── ServiceTracker.Domain/          → Entidades, roles y usuario de Identity
+├── ServiceTracker.Infrastructure/  → Acceso a datos, servicios y lectura de facturas
+├── ServiceTracker.Contracts/       → DTOs, interfaces y excepciones
+├── ServiceTracker.Tests/           → Tests automatizados (xUnit)
 │
 ├── docker-compose.yml              → Entorno de SQL Server
 ├── .env.example                    → Plantilla de variables de entorno
+├── ServiceTracker.sln
 └── README.md
 ```
 
@@ -77,7 +86,7 @@ SQL Server se ejecuta mediante Docker para mantener un entorno de desarrollo con
 
 ## 📦 Tecnologías utilizadas
 
-- C# 
+- C#
 - .NET 8
 - ASP.NET Core MVC
 - ASP.NET Core Identity
@@ -85,7 +94,11 @@ SQL Server se ejecuta mediante Docker para mantener un entorno de desarrollo con
 - SQL Server 2022
 - Docker y Docker Compose
 - HTML, CSS y JavaScript
-- Bootstrap
+- Bootstrap, jQuery y DataTables
+- Chart.js para los gráficos
+- PdfPig para extraer el texto de los PDF
+- API de Gemini para leer los datos de las facturas
+- xUnit, Moq y SQLite en memoria para los tests
 
 ## ⚙️ Instalación y configuración
 
@@ -100,7 +113,7 @@ Antes de comenzar, es necesario tener instalado:
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/service-tracker.git
+git clone https://github.com/ariel8sche/service-tracker.git
 cd service-tracker
 ```
 
@@ -117,6 +130,8 @@ Editar `.env` y establecer una contraseña segura para SQL Server:
 ```env
 MSSQL_SA_PASSWORD=TuContraseñaSegura
 ```
+
+SQL Server exige al menos 8 caracteres y tres de estos cuatro tipos: mayúsculas, minúsculas, números y símbolos. Si la contraseña no cumple, el contenedor no inicia.
 
 Este archivo contiene información sensible y no debe subirse al repositorio.
 
@@ -168,7 +183,7 @@ dotnet user-secrets set "Gemini:ApiKey" "TuClaveDeGemini" --project ServiceTrack
 
 Sin la clave, la aplicación funciona igual y los datos se cargan a mano. El modelo se puede cambiar en `Gemini:Model`, dentro de `appsettings.json`. Si está saturado, la aplicación reintenta y luego usa `Gemini:FallbackModel`. Los errores de Gemini quedan en el registro de la aplicación.
 
-**Privacidad:** el texto completo de la factura se envía a Google. En el plan gratuito de Gemini, Google puede usar ese contenido para mejorar sus productos; en el plan pago, no. Los PDF escaneados como imagen no tienen texto y todavía no se pueden leer.
+**Privacidad:** el texto de la factura (hasta 30.000 caracteres) se envía a Google. En el plan gratuito de Gemini, Google puede usar ese contenido para mejorar sus productos; en el plan pago, no. Los PDF escaneados como imagen no tienen texto y todavía no se pueden leer.
 
 ### 6. Restaurar dependencias
 
@@ -198,7 +213,38 @@ dotnet tool install --global dotnet-ef --version 8.0.27
 dotnet run --project ServiceTracker.Web
 ```
 
-La aplicación estará disponible en la dirección local indicada por ASP.NET Core al iniciar el proyecto.
+La aplicación estará disponible en <http://localhost:5154>. Para usar HTTPS, agregar `--launch-profile https` y abrir <https://localhost:7220>.
+
+### 9. Crear el primer administrador
+
+Una base nueva no tiene administradores ni servicios, y sin servicios no se pueden cargar facturas. Primero hay que registrar una cuenta desde la aplicación; ese registro también crea los roles. Después, asignarle el rol `Admin`, reemplazando el correo por el de la cuenta:
+
+```bash
+docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d ServiceTrackerDb -Q "INSERT INTO AspNetUserRoles (UserId, RoleId) SELECT u.Id, r.Id FROM AspNetUsers u CROSS JOIN AspNetRoles r WHERE u.Email = 'tu@correo.com' AND r.Name = 'Admin'"
+```
+
+El comando pide la contraseña de `.env`. Al cerrar sesión y volver a entrar, aparecen las secciones **Services** y **Users**. Desde **Services** se crean los servicios.
+
+## 🧪 Tests
+
+Desde la raíz del proyecto:
+
+```bash
+dotnet test
+```
+
+No hace falta tener SQL Server en marcha ni una clave de Gemini: los tests usan SQLite en memoria y respuestas simuladas. Cubren:
+
+- La extracción del texto de los PDF.
+- La lectura de facturas con Gemini, incluidos los reintentos y los errores.
+- El cálculo de estadísticas y que cada usuario vea solo sus propios datos.
+
+Para ejecutar solo un grupo:
+
+```bash
+dotnet test --filter "FullyQualifiedName~ServiceStatistics"
+dotnet test --filter "FullyQualifiedName~InvoiceExtraction"
+```
 
 ## 🐳 Comandos útiles de Docker
 
@@ -227,7 +273,7 @@ docker compose down
 Los siguientes archivos y directorios no deben versionarse:
 
 - `.env`: contiene credenciales locales.
-- User Secrets: contiene configuraciones privadas.
+- User Secrets: contiene la cadena de conexión y la clave de Gemini.
 - `wwwroot/uploads/`: almacena facturas, comprobantes e imágenes cargadas por los usuarios.
 - Archivos locales de bases de datos y backups.
 
@@ -235,8 +281,6 @@ La plantilla `.env.example` sí se incluye en el repositorio para facilitar la c
 
 ## 🚧 Próximas funcionalidades
 
-- Lectura de facturas escaneadas mediante OCR.
 - Extracción del consumo de cada factura.
-- Panel de estadísticas y análisis de gastos.
-- Gráficos interactivos con Chart.js.
+- Panel general con la comparación de gastos entre servicios.
 - Mejoras en la administración de servicios y usuarios.
