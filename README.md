@@ -238,6 +238,9 @@ No hace falta tener SQL Server en marcha ni una clave de Gemini: los tests usan 
 - La extracción del texto de los PDF.
 - La lectura de facturas con Gemini, incluidos los reintentos y los errores.
 - El cálculo de estadísticas y que cada usuario vea solo sus propios datos.
+- Las reglas para cargar facturas, como no aceptarlas en un servicio inactivo.
+
+GitHub Actions los ejecuta automáticamente en cada pull request.
 
 Para ejecutar solo un grupo:
 
